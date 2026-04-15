@@ -1,0 +1,2663 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sigwis Advisory Services | Navigating Complexity, Achieving Clarity</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sohne:wght@300;400;500;600;700&family=Sohne+Mono&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,300&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<style>
+  :root {
+    --navy: #0a2540;
+    --navy-light: #425466;
+    --gold: #c8a45a;
+    --gold-light: #e8c97a;
+    --gold-dark: #a0823a;
+    --white: #ffffff;
+    --off-white: #f6f9fc;
+    --light-gray: #e6ebf1;
+    --mid-gray: #8898aa;
+    --accent-teal: #00b5b5;
+    --accent-green: #24b47e;
+    --accent-blue: #1a73e8;
+    --bg-dark: #0d1b2e;
+    --bg-gradient: linear-gradient(135deg, #0a2540 0%, #1a3a5c 50%, #0a2540 100%);
+    --gold-gradient: linear-gradient(135deg, #c8a45a, #e8c97a, #c8a45a);
+    --shadow-sm: 0 2px 8px rgba(0,0,0,0.08);
+    --shadow-md: 0 8px 30px rgba(0,0,0,0.12);
+    --shadow-lg: 0 20px 60px rgba(0,0,0,0.2);
+    --radius: 8px;
+    --radius-lg: 16px;
+    --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'DM Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+    color: var(--navy);
+    background: var(--white);
+    overflow-x: hidden;
+    line-height: 1.6;
+  }
+
+  /* ===== SCROLLBAR ===== */
+  ::-webkit-scrollbar { width: 6px; }
+  ::-webkit-scrollbar-track { background: var(--off-white); }
+  ::-webkit-scrollbar-thumb { background: var(--gold); border-radius: 3px; }
+
+  /* ===== NAVBAR ===== */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 1000;
+    background: rgba(255,255,255,0.95);
+    backdrop-filter: blur(20px);
+    border-bottom: 1px solid var(--light-gray);
+    padding: 0 40px;
+    height: 64px;
+    display: flex; align-items: center; justify-content: space-between;
+    transition: var(--transition);
+  }
+
+  nav.scrolled {
+    box-shadow: 0 4px 20px rgba(10,37,64,0.1);
+  }
+
+  .nav-logo {
+    display: flex; align-items: center; gap: 10px;
+    text-decoration: none;
+  }
+
+  .nav-logo img {
+    height: 40px; width: auto;
+    object-fit: contain;
+  }
+
+  .nav-links {
+    display: flex; align-items: center; gap: 8px;
+    list-style: none;
+  }
+
+  .nav-links > li { position: relative; }
+
+  .nav-links > li > a {
+    color: var(--navy);
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 500;
+    padding: 8px 14px;
+    border-radius: var(--radius);
+    display: flex; align-items: center; gap: 4px;
+    transition: var(--transition);
+  }
+
+  .nav-links > li > a:hover { background: var(--off-white); color: var(--gold-dark); }
+
+  .nav-links > li > a i { font-size: 10px; transition: transform 0.2s; }
+  .nav-links > li:hover > a i { transform: rotate(180deg); }
+
+  /* Mega dropdown */
+  .dropdown {
+    position: absolute; top: calc(100% + 8px); left: 50%;
+    transform: translateX(-50%) translateY(-8px);
+    background: white;
+    border: 1px solid var(--light-gray);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-lg);
+    padding: 24px;
+    min-width: 480px;
+    opacity: 0; visibility: hidden;
+    transition: var(--transition);
+    display: grid; grid-template-columns: 1fr 1fr; gap: 8px;
+  }
+
+  .nav-links > li:hover .dropdown {
+    opacity: 1; visibility: visible; transform: translateX(-50%) translateY(0);
+  }
+
+  .dropdown-item {
+    display: flex; align-items: flex-start; gap: 12px;
+    padding: 12px; border-radius: var(--radius);
+    text-decoration: none; color: var(--navy);
+    transition: var(--transition);
+  }
+
+  .dropdown-item:hover { background: var(--off-white); }
+
+  .dropdown-icon {
+    width: 36px; height: 36px;
+    background: linear-gradient(135deg, var(--gold), var(--gold-light));
+    border-radius: 8px;
+    display: flex; align-items: center; justify-content: center;
+    color: white; font-size: 16px; flex-shrink: 0;
+  }
+
+  .dropdown-item h4 { font-size: 13px; font-weight: 600; margin-bottom: 2px; }
+  .dropdown-item p { font-size: 12px; color: var(--mid-gray); line-height: 1.4; }
+
+  .nav-actions { display: flex; align-items: center; gap: 12px; }
+
+  .btn-ghost {
+    background: none; border: none; cursor: pointer;
+    color: var(--navy); font-size: 14px; font-weight: 500;
+    padding: 8px 16px; border-radius: var(--radius);
+    font-family: inherit; transition: var(--transition);
+    text-decoration: none; display: inline-flex; align-items: center;
+  }
+
+  .btn-ghost:hover { background: var(--off-white); color: var(--gold-dark); }
+
+  .btn-primary {
+    background: var(--navy);
+    color: white; border: none; cursor: pointer;
+    font-size: 14px; font-weight: 600;
+    padding: 10px 20px; border-radius: var(--radius);
+    font-family: inherit; transition: var(--transition);
+    text-decoration: none; display: inline-flex; align-items: center; gap: 6px;
+  }
+
+  .btn-primary:hover {
+    background: var(--gold); color: var(--navy);
+    transform: translateY(-1px); box-shadow: 0 8px 20px rgba(200,164,90,0.3);
+  }
+
+  .btn-gold {
+    background: var(--gold-gradient);
+    color: var(--navy); border: none; cursor: pointer;
+    font-size: 15px; font-weight: 700;
+    padding: 14px 28px; border-radius: var(--radius);
+    font-family: inherit; transition: var(--transition);
+    text-decoration: none; display: inline-flex; align-items: center; gap: 8px;
+    box-shadow: 0 4px 20px rgba(200,164,90,0.3);
+  }
+
+  .btn-gold:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 12px 30px rgba(200,164,90,0.4);
+    filter: brightness(1.05);
+  }
+
+  .btn-outline {
+    background: none;
+    color: var(--navy); border: 2px solid var(--navy); cursor: pointer;
+    font-size: 15px; font-weight: 600;
+    padding: 12px 24px; border-radius: var(--radius);
+    font-family: inherit; transition: var(--transition);
+    text-decoration: none; display: inline-flex; align-items: center; gap: 8px;
+  }
+
+  .btn-outline:hover {
+    background: var(--navy); color: white;
+    transform: translateY(-2px);
+  }
+
+  .btn-outline-white {
+    background: none;
+    color: white; border: 2px solid rgba(255,255,255,0.4); cursor: pointer;
+    font-size: 15px; font-weight: 600;
+    padding: 12px 24px; border-radius: var(--radius);
+    font-family: inherit; transition: var(--transition);
+    text-decoration: none; display: inline-flex; align-items: center; gap: 8px;
+  }
+
+  .btn-outline-white:hover {
+    background: rgba(255,255,255,0.1); border-color: rgba(255,255,255,0.8);
+    transform: translateY(-2px);
+  }
+
+  .hamburger { display: none; flex-direction: column; gap: 5px; cursor: pointer; padding: 8px; }
+  .hamburger span { width: 22px; height: 2px; background: var(--navy); border-radius: 2px; transition: var(--transition); display: block; }
+
+  /* ===== ANNOUNCEMENT BAR ===== */
+  .announcement-bar {
+    background: var(--navy);
+    color: white;
+    text-align: center;
+    padding: 10px 20px;
+    font-size: 13px;
+    margin-top: 64px;
+  }
+
+  .announcement-bar a { color: var(--gold-light); text-decoration: none; font-weight: 600; }
+  .announcement-bar a:hover { text-decoration: underline; }
+
+  /* ===== HERO ===== */
+  .hero {
+    min-height: 100vh;
+    background: var(--white);
+    display: flex; flex-direction: column;
+    position: relative; overflow: hidden;
+    padding-top: 80px;
+  }
+
+  .hero-bg {
+    position: absolute; top: 0; right: 0;
+    width: 65%; height: 100%;
+    background: linear-gradient(135deg, #f8f0e0 0%, #fce8b0 30%, #e8d5a0 60%, #d4b870 100%);
+    clip-path: polygon(10% 0, 100% 0, 100% 100%, 0% 100%);
+    z-index: 0;
+  }
+
+  .hero-bg-lines {
+    position: absolute; top: 0; left: 0; right: 0; bottom: 0;
+    background-image:
+      linear-gradient(rgba(200,164,90,0.05) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(200,164,90,0.05) 1px, transparent 1px);
+    background-size: 60px 60px;
+    z-index: 0;
+  }
+
+  .hero-content {
+    position: relative; z-index: 1;
+    max-width: 1200px; margin: 0 auto;
+    padding: 120px 40px 80px;
+    display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: center;
+  }
+
+  .hero-eyebrow {
+    font-size: 12px; font-weight: 700; letter-spacing: 2px;
+    color: var(--gold-dark); text-transform: uppercase;
+    margin-bottom: 16px; display: flex; align-items: center; gap: 8px;
+  }
+
+  .hero-eyebrow::before {
+    content: ''; display: block; width: 30px; height: 2px; background: var(--gold);
+  }
+
+  .hero h1 {
+    font-size: clamp(40px, 5vw, 64px);
+    font-weight: 700; line-height: 1.1;
+    color: var(--navy); margin-bottom: 24px;
+    letter-spacing: -1px;
+  }
+
+  .hero h1 .gradient-text {
+    background: var(--gold-gradient);
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .hero-sub {
+    font-size: 18px; color: var(--navy-light);
+    margin-bottom: 40px; line-height: 1.7;
+    max-width: 480px;
+  }
+
+  .hero-ctas { display: flex; gap: 16px; flex-wrap: wrap; margin-bottom: 48px; }
+
+  .hero-stats {
+    display: flex; gap: 32px; padding-top: 32px;
+    border-top: 1px solid var(--light-gray);
+  }
+
+  .hero-stat-num {
+    font-size: 28px; font-weight: 700; color: var(--navy);
+    display: block; letter-spacing: -0.5px;
+  }
+
+  .hero-stat-label { font-size: 13px; color: var(--mid-gray); }
+
+  .hero-visual {
+    position: relative;
+    display: flex; align-items: center; justify-content: center;
+  }
+
+  .hero-card {
+    background: white;
+    border-radius: var(--radius-lg);
+    padding: 28px;
+    box-shadow: var(--shadow-lg);
+    width: 100%; max-width: 420px;
+    animation: floatCard 6s ease-in-out infinite;
+  }
+
+  @keyframes floatCard {
+    0%, 100% { transform: translateY(0px); }
+    50% { transform: translateY(-12px); }
+  }
+
+  .card-header {
+    display: flex; align-items: center; gap: 12px; margin-bottom: 20px;
+  }
+
+  .card-logo {
+    width: 40px; height: 40px;
+    background: var(--gold-gradient);
+    border-radius: 8px;
+    display: flex; align-items: center; justify-content: center;
+    color: white; font-size: 18px;
+  }
+
+  .card-company { font-size: 14px; font-weight: 600; color: var(--navy); }
+  .card-type { font-size: 12px; color: var(--mid-gray); }
+
+  .card-amount {
+    font-size: 36px; font-weight: 700; color: var(--navy);
+    margin-bottom: 4px; letter-spacing: -1px;
+  }
+
+  .card-sub { font-size: 13px; color: var(--mid-gray); margin-bottom: 20px; }
+
+  .card-items { display: flex; flex-direction: column; gap: 10px; }
+
+  .card-item {
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 10px 0; border-bottom: 1px solid var(--light-gray);
+  }
+
+  .card-item:last-child { border: none; }
+  .card-item-label { font-size: 13px; color: var(--navy-light); display: flex; align-items: center; gap: 8px; }
+  .card-item-label i { color: var(--gold); width: 16px; }
+  .card-item-val { font-size: 13px; font-weight: 600; color: var(--navy); }
+
+  .status-badge {
+    display: inline-flex; align-items: center; gap: 6px;
+    background: rgba(36,180,126,0.1); color: var(--accent-green);
+    font-size: 12px; font-weight: 600; padding: 4px 10px; border-radius: 20px;
+  }
+
+  .status-badge::before {
+    content: ''; width: 6px; height: 6px;
+    background: var(--accent-green); border-radius: 50;
+    animation: pulse 2s infinite;
+  }
+
+  @keyframes pulse {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50% { opacity: 0.5; transform: scale(1.5); }
+  }
+
+  /* Floating mini cards */
+  .floating-mini {
+    position: absolute;
+    background: white; border-radius: 12px;
+    box-shadow: var(--shadow-md);
+    padding: 12px 16px;
+    font-size: 13px; font-weight: 600;
+    display: flex; align-items: center; gap: 8px;
+    animation: floatMini 4s ease-in-out infinite;
+  }
+
+  .floating-mini:nth-child(2) { top: 10%; right: -20px; animation-delay: 1s; }
+  .floating-mini:nth-child(3) { bottom: 15%; left: -30px; animation-delay: 2s; }
+
+  @keyframes floatMini {
+    0%, 100% { transform: translateY(0) rotate(-2deg); }
+    50% { transform: translateY(-8px) rotate(2deg); }
+  }
+
+  .mini-icon { width: 28px; height: 28px; border-radius: 6px; display: flex; align-items: center; justify-content: center; font-size: 14px; color: white; }
+
+  /* Ticker */
+  .ticker-section {
+    background: var(--navy);
+    padding: 20px 0; overflow: hidden;
+  }
+
+  .ticker-track {
+    display: flex; gap: 60px;
+    animation: ticker 30s linear infinite;
+    white-space: nowrap;
+  }
+
+  @keyframes ticker {
+    0% { transform: translateX(0); }
+    100% { transform: translateX(-50%); }
+  }
+
+  .ticker-item {
+    display: flex; align-items: center; gap: 12px;
+    color: rgba(255,255,255,0.6); font-size: 13px; font-weight: 500;
+    flex-shrink: 0;
+  }
+
+  .ticker-item i { color: var(--gold); font-size: 16px; }
+
+  /* ===== SECTIONS ===== */
+  section { padding: 100px 40px; }
+  .container { max-width: 1200px; margin: 0 auto; }
+
+  .section-label {
+    font-size: 12px; font-weight: 700; letter-spacing: 2px;
+    text-transform: uppercase; color: var(--gold-dark);
+    margin-bottom: 16px; display: block;
+  }
+
+  .section-title {
+    font-size: clamp(32px, 4vw, 52px);
+    font-weight: 700; line-height: 1.15;
+    color: var(--navy); margin-bottom: 20px;
+    letter-spacing: -0.5px;
+  }
+
+  .section-title .accent { color: var(--gold-dark); }
+  .section-title .muted { color: var(--navy-light); }
+
+  .section-subtitle {
+    font-size: 18px; color: var(--navy-light);
+    max-width: 600px; line-height: 1.7; margin-bottom: 48px;
+  }
+
+  .section-header { margin-bottom: 64px; }
+
+  /* ===== SERVICES (PRODUCTS) ===== */
+  .services-section { background: var(--off-white); }
+
+  .services-grid {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 24px;
+  }
+
+  .service-card {
+    background: white; border-radius: var(--radius-lg);
+    padding: 32px; border: 1px solid var(--light-gray);
+    transition: var(--transition); cursor: pointer;
+    position: relative; overflow: hidden;
+  }
+
+  .service-card::before {
+    content: ''; position: absolute;
+    top: 0; left: 0; right: 0; height: 3px;
+    background: var(--gold-gradient);
+    transform: scaleX(0); transform-origin: left;
+    transition: transform 0.3s ease;
+  }
+
+  .service-card:hover {
+    transform: translateY(-4px);
+    box-shadow: var(--shadow-lg);
+    border-color: var(--gold-light);
+  }
+
+  .service-card:hover::before { transform: scaleX(1); }
+
+  .service-icon {
+    width: 56px; height: 56px; border-radius: 12px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 24px; margin-bottom: 20px;
+  }
+
+  .service-card h3 { font-size: 20px; font-weight: 700; margin-bottom: 12px; color: var(--navy); }
+  .service-card p { font-size: 14px; color: var(--navy-light); line-height: 1.7; margin-bottom: 20px; }
+
+  .service-items { list-style: none; display: flex; flex-direction: column; gap: 8px; }
+
+  .service-items li {
+    display: flex; align-items: center; gap: 8px;
+    font-size: 13px; color: var(--navy-light);
+  }
+
+  .service-items li::before {
+    content: '✓'; color: var(--accent-green); font-weight: 700; font-size: 12px;
+  }
+
+  .service-link {
+    display: inline-flex; align-items: center; gap: 6px;
+    color: var(--gold-dark); font-size: 14px; font-weight: 600;
+    text-decoration: none; margin-top: 20px;
+    transition: var(--transition);
+  }
+
+  .service-link:hover { gap: 10px; }
+
+  /* ===== STATS SECTION ===== */
+  .stats-section {
+    background: var(--navy);
+    position: relative; overflow: hidden;
+  }
+
+  .stats-bg {
+    position: absolute; top: 0; left: 0; right: 0; bottom: 0;
+    background: radial-gradient(ellipse at 20% 50%, rgba(200,164,90,0.1) 0%, transparent 60%),
+                radial-gradient(ellipse at 80% 50%, rgba(0,181,181,0.05) 0%, transparent 60%);
+  }
+
+  .stats-content { position: relative; z-index: 1; }
+
+  .stats-eyebrow { font-size: 12px; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; color: var(--gold); margin-bottom: 16px; }
+
+  .stats-title {
+    font-size: clamp(36px, 4vw, 56px); font-weight: 700;
+    color: white; margin-bottom: 16px; letter-spacing: -1px;
+  }
+
+  .stats-sub { font-size: 18px; color: rgba(255,255,255,0.6); margin-bottom: 64px; max-width: 500px; }
+
+  .stats-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 48px; }
+
+  .stat-num {
+    font-size: clamp(40px, 5vw, 64px); font-weight: 700;
+    color: white; letter-spacing: -2px; line-height: 1;
+    margin-bottom: 8px;
+  }
+
+  .stat-num span { color: var(--gold); }
+  .stat-label { font-size: 14px; color: rgba(255,255,255,0.5); line-height: 1.5; }
+
+  /* ===== SOLUTIONS ===== */
+  .solutions-tabs { display: flex; gap: 8px; margin-bottom: 48px; flex-wrap: wrap; }
+
+  .tab-btn {
+    padding: 10px 20px; border-radius: 24px;
+    border: 2px solid var(--light-gray);
+    background: none; cursor: pointer;
+    font-size: 14px; font-weight: 600;
+    color: var(--navy-light); font-family: inherit;
+    transition: var(--transition);
+  }
+
+  .tab-btn.active, .tab-btn:hover {
+    background: var(--navy); color: white; border-color: var(--navy);
+  }
+
+  .tab-content { display: none; }
+  .tab-content.active { display: grid; grid-template-columns: 1fr 1fr; gap: 60px; align-items: center; }
+
+  .tab-info h2 { font-size: 36px; font-weight: 700; color: var(--navy); margin-bottom: 20px; line-height: 1.2; }
+  .tab-info p { font-size: 16px; color: var(--navy-light); margin-bottom: 32px; line-height: 1.7; }
+
+  .features-list { display: flex; flex-direction: column; gap: 16px; margin-bottom: 32px; }
+
+  .feature-item {
+    display: flex; gap: 16px; align-items: flex-start;
+    padding: 16px; border-radius: var(--radius);
+    border: 1px solid transparent; transition: var(--transition);
+  }
+
+  .feature-item:hover { background: var(--off-white); border-color: var(--light-gray); }
+
+  .feature-item-icon {
+    width: 40px; height: 40px; border-radius: 8px; flex-shrink: 0;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 18px; color: white;
+    background: var(--gold-gradient);
+  }
+
+  .feature-item h4 { font-size: 15px; font-weight: 600; color: var(--navy); margin-bottom: 4px; }
+  .feature-item p { font-size: 13px; color: var(--navy-light); line-height: 1.5; }
+
+  .tab-visual {
+    background: var(--off-white); border-radius: var(--radius-lg);
+    padding: 32px; min-height: 400px;
+    display: flex; align-items: center; justify-content: center;
+    position: relative; overflow: hidden;
+  }
+
+  /* ===== PROCESS ===== */
+  .process-section { background: var(--off-white); }
+
+  .process-steps {
+    display: grid; grid-template-columns: repeat(4, 1fr);
+    gap: 0; position: relative;
+  }
+
+  .process-steps::before {
+    content: ''; position: absolute;
+    top: 40px; left: 12.5%; right: 12.5%;
+    height: 2px; background: var(--gold-gradient);
+    z-index: 0;
+  }
+
+  .process-step { text-align: center; padding: 0 20px; position: relative; z-index: 1; }
+
+  .step-num {
+    width: 80px; height: 80px; border-radius: 50%;
+    background: white; border: 3px solid var(--gold);
+    display: flex; align-items: center; justify-content: center;
+    margin: 0 auto 24px; font-size: 28px; font-weight: 700;
+    color: var(--gold-dark); box-shadow: 0 8px 24px rgba(200,164,90,0.2);
+    transition: var(--transition);
+  }
+
+  .process-step:hover .step-num {
+    background: var(--gold); color: white;
+    transform: scale(1.1);
+  }
+
+  .process-step h3 { font-size: 18px; font-weight: 700; color: var(--navy); margin-bottom: 12px; }
+  .process-step p { font-size: 14px; color: var(--navy-light); line-height: 1.6; }
+
+  /* ===== TEAM SECTION ===== */
+  .team-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 32px; }
+
+  .team-card {
+    text-align: center; padding: 32px 24px;
+    border-radius: var(--radius-lg); background: white;
+    border: 1px solid var(--light-gray); transition: var(--transition);
+  }
+
+  .team-card:hover { transform: translateY(-4px); box-shadow: var(--shadow-lg); }
+
+  .team-avatar {
+    width: 80px; height: 80px; border-radius: 50%;
+    margin: 0 auto 16px; overflow: hidden;
+    border: 3px solid var(--gold-light);
+  }
+
+  .team-avatar img { width: 100%; height: 100%; object-fit: cover; }
+
+  .team-name { font-size: 18px; font-weight: 700; color: var(--navy); margin-bottom: 4px; }
+  .team-role { font-size: 13px; color: var(--gold-dark); font-weight: 600; margin-bottom: 16px; }
+  .team-bio { font-size: 13px; color: var(--navy-light); line-height: 1.6; }
+
+  /* ===== TESTIMONIALS ===== */
+  .testimonials-section { background: var(--navy); overflow: hidden; }
+
+  .testimonials-title { font-size: clamp(32px, 4vw, 48px); font-weight: 700; color: white; margin-bottom: 16px; }
+  .testimonials-sub { font-size: 18px; color: rgba(255,255,255,0.6); margin-bottom: 64px; }
+
+  .testimonials-track-wrapper { overflow: hidden; margin: 0 -40px; }
+
+  .testimonials-track {
+    display: flex; gap: 24px;
+    animation: scrollTestimonials 40s linear infinite;
+    padding: 0 40px;
+  }
+
+  .testimonials-track:hover { animation-play-state: paused; }
+
+  @keyframes scrollTestimonials {
+    0% { transform: translateX(0); }
+    100% { transform: translateX(-50%); }
+  }
+
+  .testimonial-card {
+    background: rgba(255,255,255,0.07); backdrop-filter: blur(10px);
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: var(--radius-lg); padding: 32px;
+    min-width: 360px; flex-shrink: 0;
+    transition: var(--transition);
+  }
+
+  .testimonial-card:hover { background: rgba(255,255,255,0.12); border-color: rgba(200,164,90,0.3); }
+
+  .testimonial-stars { color: var(--gold); font-size: 14px; margin-bottom: 16px; }
+  .testimonial-text { font-size: 15px; color: rgba(255,255,255,0.85); line-height: 1.7; margin-bottom: 24px; font-style: italic; }
+
+  .testimonial-author { display: flex; align-items: center; gap: 12px; }
+  .testimonial-avatar {
+    width: 44px; height: 44px; border-radius: 50%;
+    background: var(--gold-gradient); display: flex; align-items: center; justify-content: center;
+    font-weight: 700; color: var(--navy); font-size: 16px;
+  }
+
+  .testimonial-name { font-size: 14px; font-weight: 700; color: white; }
+  .testimonial-company { font-size: 12px; color: rgba(255,255,255,0.5); }
+
+  /* ===== WHY US ===== */
+  .why-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: center; }
+
+  .why-visual {
+    background: var(--off-white); border-radius: var(--radius-lg);
+    padding: 40px; position: relative;
+  }
+
+  .why-items { display: flex; flex-direction: column; gap: 32px; }
+
+  .why-item { display: flex; gap: 20px; }
+
+  .why-icon {
+    width: 52px; height: 52px; border-radius: 12px; flex-shrink: 0;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 22px; color: white;
+  }
+
+  .why-item h3 { font-size: 18px; font-weight: 700; color: var(--navy); margin-bottom: 8px; }
+  .why-item p { font-size: 14px; color: var(--navy-light); line-height: 1.7; }
+
+  /* ===== PRICING ===== */
+  .pricing-section { background: var(--off-white); }
+
+  .pricing-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+
+  .pricing-card {
+    background: white; border-radius: var(--radius-lg);
+    padding: 40px; border: 2px solid var(--light-gray);
+    transition: var(--transition); position: relative;
+  }
+
+  .pricing-card.featured {
+    border-color: var(--gold); background: var(--navy);
+    transform: scale(1.05);
+  }
+
+  .pricing-card:hover:not(.featured) {
+    border-color: var(--gold-light); transform: translateY(-4px);
+    box-shadow: var(--shadow-lg);
+  }
+
+  .pricing-badge {
+    position: absolute; top: -14px; left: 50%; transform: translateX(-50%);
+    background: var(--gold-gradient); color: var(--navy);
+    font-size: 12px; font-weight: 700; padding: 6px 20px; border-radius: 20px;
+  }
+
+  .pricing-name { font-size: 14px; font-weight: 700; letter-spacing: 1px; text-transform: uppercase; margin-bottom: 8px; }
+  .pricing-card:not(.featured) .pricing-name { color: var(--gold-dark); }
+  .pricing-card.featured .pricing-name { color: var(--gold); }
+
+  .pricing-price { font-size: 48px; font-weight: 700; letter-spacing: -1px; line-height: 1; margin-bottom: 4px; }
+  .pricing-card:not(.featured) .pricing-price { color: var(--navy); }
+  .pricing-card.featured .pricing-price { color: white; }
+
+  .pricing-period { font-size: 14px; color: var(--mid-gray); margin-bottom: 24px; }
+  .pricing-card.featured .pricing-period { color: rgba(255,255,255,0.5); }
+
+  .pricing-desc { font-size: 14px; margin-bottom: 32px; line-height: 1.6; }
+  .pricing-card:not(.featured) .pricing-desc { color: var(--navy-light); }
+  .pricing-card.featured .pricing-desc { color: rgba(255,255,255,0.7); }
+
+  .pricing-features { list-style: none; display: flex; flex-direction: column; gap: 12px; margin-bottom: 32px; }
+
+  .pricing-features li {
+    display: flex; align-items: center; gap: 10px; font-size: 14px;
+  }
+
+  .pricing-card:not(.featured) .pricing-features li { color: var(--navy-light); }
+  .pricing-card.featured .pricing-features li { color: rgba(255,255,255,0.8); }
+
+  .pricing-features li::before {
+    content: '✓'; width: 20px; height: 20px;
+    background: rgba(36,180,126,0.15); color: var(--accent-green);
+    border-radius: 50%; display: flex; align-items: center; justify-content: center;
+    font-size: 11px; font-weight: 700; flex-shrink: 0;
+  }
+
+  /* ===== FAQ ===== */
+  .faq-section { }
+
+  .faq-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+
+  .faq-item {
+    border: 1px solid var(--light-gray); border-radius: var(--radius);
+    overflow: hidden; transition: var(--transition);
+  }
+
+  .faq-item:hover { border-color: var(--gold-light); box-shadow: var(--shadow-sm); }
+
+  .faq-question {
+    padding: 20px 24px; cursor: pointer;
+    display: flex; justify-content: space-between; align-items: center;
+    background: none; border: none; width: 100%;
+    font-size: 15px; font-weight: 600; color: var(--navy);
+    font-family: inherit; text-align: left;
+  }
+
+  .faq-question i { color: var(--gold); transition: transform 0.3s; flex-shrink: 0; }
+  .faq-item.open .faq-question i { transform: rotate(180deg); }
+
+  .faq-answer {
+    max-height: 0; overflow: hidden;
+    transition: max-height 0.4s ease, padding 0.3s ease;
+    padding: 0 24px;
+    font-size: 14px; color: var(--navy-light); line-height: 1.7;
+  }
+
+  .faq-item.open .faq-answer { max-height: 300px; padding: 0 24px 20px; }
+
+  /* ===== PARTNERS / CLIENTS ===== */
+  .clients-section { background: var(--off-white); padding: 60px 40px; }
+
+  .clients-label { text-align: center; font-size: 13px; color: var(--mid-gray); font-weight: 500; margin-bottom: 32px; text-transform: uppercase; letter-spacing: 1px; }
+
+  .clients-logos {
+    display: flex; align-items: center; justify-content: center;
+    gap: 48px; flex-wrap: wrap;
+  }
+
+  .client-logo {
+    font-size: 16px; font-weight: 700; color: var(--light-gray);
+    letter-spacing: 1px; transition: var(--transition);
+    display: flex; align-items: center; gap: 8px;
+  }
+
+  .client-logo:hover { color: var(--navy-light); }
+  .client-logo i { font-size: 20px; }
+
+  /* ===== INSIGHTS / BLOG ===== */
+  .insights-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 32px; }
+
+  .insight-card {
+    border-radius: var(--radius-lg); overflow: hidden;
+    border: 1px solid var(--light-gray); transition: var(--transition);
+    cursor: pointer;
+  }
+
+  .insight-card:hover { transform: translateY(-4px); box-shadow: var(--shadow-lg); border-color: var(--gold-light); }
+
+  .insight-img {
+    height: 200px; overflow: hidden;
+    background: var(--off-white);
+    display: flex; align-items: center; justify-content: center;
+  }
+
+  .insight-img img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.4s ease; }
+  .insight-card:hover .insight-img img { transform: scale(1.05); }
+
+  .insight-body { padding: 24px; }
+  .insight-tag {
+    font-size: 11px; font-weight: 700; letter-spacing: 1.5px; text-transform: uppercase;
+    color: var(--gold-dark); margin-bottom: 12px; display: block;
+  }
+
+  .insight-title { font-size: 18px; font-weight: 700; color: var(--navy); margin-bottom: 12px; line-height: 1.3; }
+  .insight-excerpt { font-size: 14px; color: var(--navy-light); line-height: 1.6; margin-bottom: 16px; }
+  .insight-meta { font-size: 12px; color: var(--mid-gray); display: flex; align-items: center; gap: 8px; }
+
+  /* ===== CTA SECTION ===== */
+  .cta-section {
+    background: var(--navy); position: relative; overflow: hidden;
+  }
+
+  .cta-bg {
+    position: absolute; top: 0; left: 0; right: 0; bottom: 0;
+    background: radial-gradient(ellipse at 30% 50%, rgba(200,164,90,0.15) 0%, transparent 70%),
+                radial-gradient(ellipse at 70% 50%, rgba(0,181,181,0.08) 0%, transparent 70%);
+  }
+
+  .cta-content { position: relative; z-index: 1; text-align: center; max-width: 700px; margin: 0 auto; }
+
+  .cta-title {
+    font-size: clamp(36px, 5vw, 60px); font-weight: 700;
+    color: white; margin-bottom: 20px; letter-spacing: -1px;
+  }
+
+  .cta-sub { font-size: 18px; color: rgba(255,255,255,0.7); margin-bottom: 48px; line-height: 1.7; }
+
+  .cta-buttons { display: flex; gap: 16px; justify-content: center; flex-wrap: wrap; }
+
+  .cta-features {
+    display: flex; gap: 32px; justify-content: center; flex-wrap: wrap;
+    margin-top: 48px; padding-top: 48px; border-top: 1px solid rgba(255,255,255,0.1);
+  }
+
+  .cta-feature { display: flex; align-items: center; gap: 8px; font-size: 14px; color: rgba(255,255,255,0.7); }
+  .cta-feature i { color: var(--accent-green); }
+
+  /* ===== CONTACT ===== */
+  .contact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: start; }
+
+  .contact-info h2 { font-size: 40px; font-weight: 700; color: var(--navy); margin-bottom: 20px; }
+  .contact-info p { font-size: 16px; color: var(--navy-light); margin-bottom: 40px; line-height: 1.7; }
+
+  .contact-details { display: flex; flex-direction: column; gap: 20px; }
+
+  .contact-detail {
+    display: flex; gap: 16px; align-items: flex-start;
+    padding: 16px; border-radius: var(--radius);
+    border: 1px solid var(--light-gray);
+    transition: var(--transition);
+  }
+
+  .contact-detail:hover { border-color: var(--gold-light); background: var(--off-white); }
+
+  .contact-detail-icon {
+    width: 44px; height: 44px; border-radius: 10px; flex-shrink: 0;
+    background: var(--gold-gradient); display: flex; align-items: center; justify-content: center;
+    font-size: 18px; color: var(--navy);
+  }
+
+  .contact-detail h4 { font-size: 14px; font-weight: 700; color: var(--navy); margin-bottom: 4px; }
+  .contact-detail p { font-size: 14px; color: var(--navy-light); }
+
+  .contact-form {
+    background: white; border-radius: var(--radius-lg);
+    padding: 40px; border: 1px solid var(--light-gray);
+    box-shadow: var(--shadow-md);
+  }
+
+  .contact-form h3 { font-size: 24px; font-weight: 700; color: var(--navy); margin-bottom: 24px; }
+
+  .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-bottom: 16px; }
+
+  .form-group { display: flex; flex-direction: column; gap: 6px; margin-bottom: 16px; }
+
+  .form-group label { font-size: 13px; font-weight: 600; color: var(--navy); }
+
+  .form-group input,
+  .form-group select,
+  .form-group textarea {
+    padding: 12px 16px; border: 2px solid var(--light-gray);
+    border-radius: var(--radius); font-size: 14px; font-family: inherit;
+    color: var(--navy); transition: var(--transition); outline: none;
+    background: var(--off-white);
+  }
+
+  .form-group input:focus,
+  .form-group select:focus,
+  .form-group textarea:focus {
+    border-color: var(--gold); background: white;
+    box-shadow: 0 0 0 4px rgba(200,164,90,0.1);
+  }
+
+  .form-group textarea { resize: vertical; min-height: 120px; }
+
+  /* ===== FOOTER ===== */
+  footer {
+    background: var(--navy); color: rgba(255,255,255,0.7);
+    padding: 80px 40px 40px;
+  }
+
+  .footer-top {
+    display: grid; grid-template-columns: 2fr 1fr 1fr 1fr 1fr;
+    gap: 48px; margin-bottom: 64px;
+  }
+
+  .footer-brand p { font-size: 14px; color: rgba(255,255,255,0.5); margin-top: 16px; margin-bottom: 24px; line-height: 1.7; max-width: 280px; }
+
+  .footer-social { display: flex; gap: 12px; }
+
+  .social-btn {
+    width: 36px; height: 36px; border-radius: 8px;
+    background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.1);
+    display: flex; align-items: center; justify-content: center;
+    color: rgba(255,255,255,0.6); font-size: 15px;
+    text-decoration: none; transition: var(--transition);
+  }
+
+  .social-btn:hover { background: var(--gold); color: var(--navy); border-color: var(--gold); }
+
+  .footer-col h4 { font-size: 13px; font-weight: 700; color: white; margin-bottom: 20px; text-transform: uppercase; letter-spacing: 1px; }
+
+  .footer-links { list-style: none; display: flex; flex-direction: column; gap: 12px; }
+
+  .footer-links a {
+    font-size: 14px; color: rgba(255,255,255,0.5);
+    text-decoration: none; transition: var(--transition);
+  }
+
+  .footer-links a:hover { color: var(--gold); }
+
+  .footer-bottom {
+    border-top: 1px solid rgba(255,255,255,0.08);
+    padding-top: 32px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 16px;
+  }
+
+  .footer-bottom-left { display: flex; align-items: center; gap: 24px; flex-wrap: wrap; }
+
+  .footer-logo-img { height: 28px; opacity: 0.7; }
+
+  .footer-copy { font-size: 13px; color: rgba(255,255,255,0.4); }
+
+  .footer-bottom-links { display: flex; gap: 20px; }
+  .footer-bottom-links a { font-size: 13px; color: rgba(255,255,255,0.4); text-decoration: none; transition: var(--transition); }
+  .footer-bottom-links a:hover { color: var(--gold); }
+
+  /* ===== MOBILE MENU ===== */
+  .mobile-menu {
+    display: none; position: fixed; top: 64px; left: 0; right: 0;
+    background: white; z-index: 999; box-shadow: var(--shadow-lg);
+    padding: 24px; max-height: calc(100vh - 64px); overflow-y: auto;
+  }
+
+  .mobile-menu.open { display: block; }
+
+  .mobile-nav-links { list-style: none; display: flex; flex-direction: column; gap: 4px; margin-bottom: 24px; }
+
+  .mobile-nav-links a {
+    display: block; padding: 12px 16px;
+    font-size: 16px; font-weight: 600; color: var(--navy);
+    text-decoration: none; border-radius: var(--radius);
+    transition: var(--transition);
+  }
+
+  .mobile-nav-links a:hover { background: var(--off-white); color: var(--gold-dark); }
+
+  .mobile-menu-actions { display: flex; flex-direction: column; gap: 12px; }
+
+  /* ===== ANIMATIONS ===== */
+  @keyframes fadeInUp {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  @keyframes fadeInLeft {
+    from { opacity: 0; transform: translateX(-30px); }
+    to { opacity: 1; transform: translateX(0); }
+  }
+
+  @keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+
+  .animate-on-scroll {
+    opacity: 0; transform: translateY(30px);
+    transition: opacity 0.6s ease, transform 0.6s ease;
+  }
+
+  .animate-on-scroll.visible {
+    opacity: 1; transform: translateY(0);
+  }
+
+  .animate-delay-1 { transition-delay: 0.1s; }
+  .animate-delay-2 { transition-delay: 0.2s; }
+  .animate-delay-3 { transition-delay: 0.3s; }
+  .animate-delay-4 { transition-delay: 0.4s; }
+
+  /* ===== RESPONSIVE ===== */
+  @media (max-width: 1024px) {
+    .footer-top { grid-template-columns: 1fr 1fr 1fr; }
+    .stats-grid { grid-template-columns: repeat(2, 1fr); gap: 32px; }
+    .hero-content { gap: 40px; }
+    .pricing-card.featured { transform: none; }
+  }
+
+  @media (max-width: 768px) {
+    section { padding: 60px 20px; }
+    nav { padding: 0 20px; }
+    .nav-links, .nav-actions { display: none; }
+    .hamburger { display: flex; }
+    .hero-content { grid-template-columns: 1fr; gap: 40px; padding: 60px 20px 40px; }
+    .hero-visual { display: none; }
+    .services-grid { grid-template-columns: 1fr; }
+    .solutions-grid, .why-grid, .contact-grid { grid-template-columns: 1fr; gap: 40px; }
+    .tab-content.active { grid-template-columns: 1fr; }
+    .pricing-grid { grid-template-columns: 1fr; }
+    .faq-grid { grid-template-columns: 1fr; }
+    .insights-grid { grid-template-columns: 1fr; }
+    .process-steps { grid-template-columns: 1fr 1fr; }
+    .process-steps::before { display: none; }
+    .stats-grid { grid-template-columns: 1fr 1fr; }
+    .footer-top { grid-template-columns: 1fr 1fr; }
+    .footer-bottom { flex-direction: column; text-align: center; }
+    .hero-stats { gap: 20px; }
+    .form-row { grid-template-columns: 1fr; }
+    .team-grid { grid-template-columns: repeat(2, 1fr); }
+    .clients-logos { gap: 24px; }
+    .announcement-bar { font-size: 12px; }
+  }
+
+  @media (max-width: 480px) {
+    .hero h1 { font-size: 32px; }
+    .process-steps { grid-template-columns: 1fr; }
+    .team-grid { grid-template-columns: 1fr; }
+    .footer-top { grid-template-columns: 1fr; }
+    .hero-ctas { flex-direction: column; }
+    .cta-buttons { flex-direction: column; align-items: center; }
+  }
+
+  /* ===== DASHBOARD MOCKUP ===== */
+  .dashboard-mockup {
+    background: white; border-radius: 12px;
+    box-shadow: var(--shadow-lg); overflow: hidden;
+    border: 1px solid var(--light-gray); width: 100%;
+  }
+
+  .mockup-header {
+    background: var(--navy); padding: 12px 16px;
+    display: flex; align-items: center; gap: 8px;
+  }
+
+  .mockup-dot { width: 10px; height: 10px; border-radius: 50%; }
+
+  .mockup-body { padding: 20px; }
+
+  .mockup-row {
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 10px 0; border-bottom: 1px solid var(--light-gray); font-size: 13px;
+  }
+
+  .mockup-row:last-child { border: none; }
+
+  .badge-success { background: rgba(36,180,126,0.1); color: var(--accent-green); padding: 3px 10px; border-radius: 12px; font-size: 11px; font-weight: 700; }
+  .badge-pending { background: rgba(255,165,0,0.1); color: #f59e0b; padding: 3px 10px; border-radius: 12px; font-size: 11px; font-weight: 700; }
+
+  /* Scroll to top */
+  .scroll-top {
+    position: fixed; bottom: 32px; right: 32px; z-index: 500;
+    width: 44px; height: 44px; border-radius: 50%;
+    background: var(--gold-gradient); border: none; cursor: pointer;
+    display: flex; align-items: center; justify-content: center;
+    box-shadow: 0 4px 16px rgba(200,164,90,0.4);
+    color: var(--navy); font-size: 18px; transition: var(--transition);
+    opacity: 0; pointer-events: none;
+  }
+
+  .scroll-top.visible { opacity: 1; pointer-events: all; }
+  .scroll-top:hover { transform: translateY(-4px); box-shadow: 0 8px 24px rgba(200,164,90,0.5); }
+
+  /* Cookie banner */
+  .cookie-banner {
+    position: fixed; bottom: 0; left: 0; right: 0; z-index: 999;
+    background: var(--navy); color: white; padding: 16px 40px;
+    display: flex; align-items: center; justify-content: space-between; gap: 20px;
+    box-shadow: 0 -4px 20px rgba(0,0,0,0.2);
+    transform: translateY(0); transition: transform 0.4s ease;
+  }
+
+  .cookie-banner.hidden { transform: translateY(100%); }
+  .cookie-text { font-size: 14px; color: rgba(255,255,255,0.8); }
+  .cookie-text a { color: var(--gold); }
+  .cookie-buttons { display: flex; gap: 12px; flex-shrink: 0; }
+
+  /* Color variants for icons */
+  .bg-gold { background: linear-gradient(135deg, #c8a45a, #e8c97a); }
+  .bg-navy { background: linear-gradient(135deg, #0a2540, #1a3a5c); }
+  .bg-teal { background: linear-gradient(135deg, #00b5b5, #00d4d4); }
+  .bg-green { background: linear-gradient(135deg, #24b47e, #2ed89b); }
+  .bg-blue { background: linear-gradient(135deg, #1a73e8, #4a9df0); }
+  .bg-purple { background: linear-gradient(135deg, #7c3aed, #a855f7); }
+  .bg-orange { background: linear-gradient(135deg, #ea580c, #f97316); }
+  .bg-red { background: linear-gradient(135deg, #dc2626, #ef4444); }
+</style>
+</head>
+<body>
+
+<!-- ===== NAVBAR ===== -->
+<nav id="navbar">
+  <a href="#" class="nav-logo">
+    <img src="logo.jpg" alt="Sigwis Advisory Services" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex'">
+    <div style="display:none; align-items:center; gap:8px;">
+      <div style="width:36px;height:36px;background:linear-gradient(135deg,#c8a45a,#e8c97a);border-radius:8px;display:flex;align-items:center;justify-content:center;">
+        <i class="fas fa-globe" style="color:#0a2540;font-size:18px;"></i>
+      </div>
+      <div>
+        <div style="font-size:14px;font-weight:800;color:#0a2540;letter-spacing:-0.3px;">SIGWIS</div>
+        <div style="font-size:10px;color:#c8a45a;font-weight:600;letter-spacing:1px;">ADVISORY</div>
+      </div>
+    </div>
+  </a>
+
+  <ul class="nav-links">
+    <li>
+      <a href="#">Services <i class="fas fa-chevron-down"></i></a>
+      <div class="dropdown">
+        <a href="#" class="dropdown-item">
+          <div class="dropdown-icon bg-gold"><i class="fas fa-building"></i></div>
+          <div><h4>Secretarial Work</h4><p>Company registrations & corporate compliance</p></div>
+        </a>
+        <a href="#" class="dropdown-item">
+          <div class="dropdown-icon bg-navy"><i class="fas fa-calculator"></i></div>
+          <div><h4>Accounting Services</h4><p>Bookkeeping, payroll & financial statements</p></div>
+        </a>
+        <a href="#" class="dropdown-item">
+          <div class="dropdown-icon bg-teal"><i class="fas fa-chart-line"></i></div>
+          <div><h4>Investment Advisory</h4><p>Wealth management & portfolio planning</p></div>
+        </a>
+        <a href="#" class="dropdown-item">
+          <div class="dropdown-icon bg-green"><i class="fas fa-file-invoice-dollar"></i></div>
+          <div><h4>Tax Services</h4><p>Tax planning & income tax filing</p></div>
+        </a>
+        <a href="#" class="dropdown-item">
+          <div class="dropdown-icon bg-blue"><i class="fas fa-handshake"></i></div>
+          <div><h4>Business Consulting</h4><p>Strategic planning & business development</p></div>
+        </a>
+        <a href="#" class="dropdown-item">
+          <div class="dropdown-icon bg-purple"><i class="fas fa-shield-alt"></i></div>
+          <div><h4>Risk Management</h4><p>Compliance, audit & risk assessment</p></div>
+        </a>
+      </div>
+    </li>
+    <li>
+      <a href="#">Solutions <i class="fas fa-chevron-down"></i></a>
+      <div class="dropdown">
+        <a href="#" class="dropdown-item">
+          <div class="dropdown-icon bg-gold"><i class="fas fa-store"></i></div>
+          <div><h4>SMEs & Startups</h4><p>Tailored solutions for growing businesses</p></div>
+        </a>
+        <a href="#" class="dropdown-item">
+          <div class="dropdown-icon bg-navy"><i class="fas fa-industry"></i></div>
+          <div><h4>Corporate Enterprises</h4><p>Full-scale advisory for large organizations</p></div>
+        </a>
+        <a href="#" class="dropdown-item">
+          <div class="dropdown-icon bg-teal"><i class="fas fa-user-tie"></i></div>
+          <div><h4>Individuals & HNW</h4><p>Personal finance & wealth management</p></div>
+        </a>
+        <a href="#" class="dropdown-item">
+          <div class="dropdown-icon bg-green"><i class="fas fa-globe-africa"></i></div>
+          <div><h4>International Clients</h4><p>Cross-border advisory & global compliance</p></div>
+        </a>
+      </div>
+    </li>
+    <li><a href="#about">About</a></li>
+    <li><a href="#insights">Insights</a></li>
+    <li><a href="#pricing">Pricing</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+
+  <div class="nav-actions">
+    <a href="#contact" class="btn-ghost">Sign in</a>
+    <a href="#contact" class="btn-primary"><i class="fas fa-arrow-right"></i> Get Started</a>
+  </div>
+
+  <div class="hamburger" id="hamburger">
+    <span></span><span></span><span></span>
+  </div>
+</nav>
+
+<!-- Mobile Menu -->
+<div class="mobile-menu" id="mobileMenu">
+  <ul class="mobile-nav-links">
+    <li><a href="#">Services</a></li>
+    <li><a href="#">Solutions</a></li>
+    <li><a href="#about">About</a></li>
+    <li><a href="#insights">Insights</a></li>
+    <li><a href="#pricing">Pricing</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <div class="mobile-menu-actions">
+    <a href="#contact" class="btn-outline" style="justify-content:center;">Sign in</a>
+    <a href="#contact" class="btn-gold" style="justify-content:center;"><i class="fas fa-arrow-right"></i> Get Started</a>
+  </div>
+</div>
+
+<!-- ===== ANNOUNCEMENT BAR ===== -->
+<div class="announcement-bar">
+  📢 Sigwis Advisory Services is now accepting new clients for Q2 2026 · <a href="#contact">Book your free consultation today →</a>
+</div>
+
+<!-- ===== HERO ===== -->
+<section class="hero" id="home">
+  <div class="hero-bg"></div>
+  <div class="hero-bg-lines"></div>
+
+  <div class="hero-content">
+    <div class="hero-left">
+      <div class="hero-eyebrow">
+        <i class="fas fa-globe" style="color:var(--gold);"></i>
+        Zimbabwe's Premier Advisory Firm
+      </div>
+
+      <h1>
+        Financial infrastructure to<br>
+        <span class="gradient-text">grow your business.</span>
+      </h1>
+
+      <p class="hero-sub">
+        Navigate complexity, achieve clarity. Expert accounting, tax, secretarial, and investment advisory services — from your first registration to your billionth shilling.
+      </p>
+
+      <div class="hero-ctas">
+        <a href="#contact" class="btn-gold">
+          <i class="fas fa-rocket"></i> Get Started Free
+        </a>
+        <a href="#services" class="btn-outline">
+          <i class="fas fa-play-circle"></i> View Services
+        </a>
+      </div>
+
+      <div class="hero-stats">
+        <div>
+          <span class="hero-stat-num">500+</span>
+          <span class="hero-stat-label">Clients served</span>
+        </div>
+        <div>
+          <span class="hero-stat-num">15+</span>
+          <span class="hero-stat-label">Years experience</span>
+        </div>
+        <div>
+          <span class="hero-stat-num">$50M+</span>
+          <span class="hero-stat-label">Revenue optimized</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="hero-visual">
+      <!-- Floating mini badges -->
+      <div class="floating-mini" style="top:5%;right:-10px;animation-delay:0.5s;">
+        <div class="mini-icon bg-green"><i class="fas fa-check"></i></div>
+        <span>Tax Filed ✓</span>
+      </div>
+
+      <div class="floating-mini" style="bottom:10%;left:-20px;animation-delay:1.5s;">
+        <div class="mini-icon bg-gold"><i class="fas fa-chart-line"></i></div>
+        <span>Portfolio +24%</span>
+      </div>
+
+      <!-- Main card -->
+      <div class="hero-card">
+        <div class="card-header">
+          <div class="card-logo"><i class="fas fa-building"></i></div>
+          <div>
+            <div class="card-company">Acme Corp — Harare</div>
+            <div class="card-type">Annual Tax Return 2025</div>
+          </div>
+          <div style="margin-left:auto;"><span class="status-badge">Active</span></div>
+        </div>
+
+        <div class="card-amount">$12,480.00</div>
+        <div class="card-sub">Tax savings identified for FY2025</div>
+
+        <div class="card-items">
+          <div class="card-item">
+            <span class="card-item-label"><i class="fas fa-file-invoice"></i> Secretarial Work</span>
+            <span class="card-item-val">Done</span>
+          </div>
+          <div class="card-item">
+            <span class="card-item-label"><i class="fas fa-calculator"></i> Bookkeeping</span>
+            <span class="card-item-val">Current</span>
+          </div>
+          <div class="card-item">
+            <span class="card-item-label"><i class="fas fa-piggy-bank"></i> Tax Planning</span>
+            <span class="card-item-val" style="color:var(--accent-green);">-$12,480</span>
+          </div>
+          <div class="card-item">
+            <span class="card-item-label"><i class="fas fa-chart-pie"></i> Portfolio Return</span>
+            <span class="card-item-val" style="color:var(--accent-green);">+18.4%</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== TICKER ===== -->
+<div class="ticker-section">
+  <div class="ticker-track">
+    <!-- First set -->
+    <div class="ticker-item"><i class="fas fa-check-circle"></i> 135+ currencies supported</div>
+    <div class="ticker-item"><i class="fas fa-shield-alt"></i> 99.99% accuracy guarantee</div>
+    <div class="ticker-item"><i class="fas fa-bolt"></i> Same-day company registration</div>
+    <div class="ticker-item"><i class="fas fa-globe"></i> Serving all of Zimbabwe</div>
+    <div class="ticker-item"><i class="fas fa-lock"></i> Fully compliant with ZIMRA</div>
+    <div class="ticker-item"><i class="fas fa-users"></i> 500+ happy clients</div>
+    <div class="ticker-item"><i class="fas fa-award"></i> ISO certified processes</div>
+    <div class="ticker-item"><i class="fas fa-headset"></i> 24/7 client support</div>
+    <!-- Duplicate for seamless loop -->
+    <div class="ticker-item"><i class="fas fa-check-circle"></i> 135+ currencies supported</div>
+    <div class="ticker-item"><i class="fas fa-shield-alt"></i> 99.99% accuracy guarantee</div>
+    <div class="ticker-item"><i class="fas fa-bolt"></i> Same-day company registration</div>
+    <div class="ticker-item"><i class="fas fa-globe"></i> Serving all of Zimbabwe</div>
+    <div class="ticker-item"><i class="fas fa-lock"></i> Fully compliant with ZIMRA</div>
+    <div class="ticker-item"><i class="fas fa-users"></i> 500+ happy clients</div>
+    <div class="ticker-item"><i class="fas fa-award"></i> ISO certified processes</div>
+    <div class="ticker-item"><i class="fas fa-headset"></i> 24/7 client support</div>
+  </div>
+</div>
+
+<!-- ===== CLIENTS ===== -->
+<div class="clients-section">
+  <div class="container">
+    <p class="clients-label">Trusted by businesses across Zimbabwe and beyond</p>
+    <div class="clients-logos">
+      <div class="client-logo"><i class="fas fa-building"></i> ZIMRA Partners</div>
+      <div class="client-logo"><i class="fas fa-university"></i> CBZ Bank</div>
+      <div class="client-logo"><i class="fas fa-industry"></i> Innscor Africa</div>
+      <div class="client-logo"><i class="fas fa-store"></i> OK Zimbabwe</div>
+      <div class="client-logo"><i class="fas fa-hospital"></i> HealthCo ZW</div>
+      <div class="client-logo"><i class="fas fa-laptop"></i> TechZim</div>
+      <div class="client-logo"><i class="fas fa-seedling"></i> AgriMine Co</div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== SERVICES ===== -->
+<section class="services-section" id="services">
+  <div class="container">
+    <div class="section-header animate-on-scroll">
+      <span class="section-label">Our Services</span>
+      <h2 class="section-title">Flexible solutions for <span class="accent">every business</span> model.</h2>
+      <p class="section-subtitle">Grow your business with a comprehensive suite of financial and advisory tools — designed to work individually or together.</p>
+    </div>
+
+    <div class="services-grid">
+      <div class="service-card animate-on-scroll">
+        <div class="service-icon bg-gold"><i class="fas fa-file-signature" style="color:white;"></i></div>
+        <h3>Secretarial Work</h3>
+        <p>Complete corporate compliance and registration services to get your business legally established and running smoothly.</p>
+        <ul class="service-items">
+          <li>Company Registrations (Private & Public)</li>
+          <li>Corporate Governance & Compliance</li>
+          <li>Annual Returns & AGM Management</li>
+          <li>Share Transfers & Resolutions</li>
+          <li>Business Name Registration</li>
+        </ul>
+        <a href="#contact" class="service-link">Explore Secretarial <i class="fas fa-arrow-right"></i></a>
+      </div>
+
+      <div class="service-card animate-on-scroll animate-delay-1">
+        <div class="service-icon bg-navy"><i class="fas fa-calculator" style="color:white;"></i></div>
+        <h3>Accounting Services</h3>
+        <p>Accurate, timely financial reporting and bookkeeping that gives you complete visibility of your business finances.</p>
+        <ul class="service-items">
+          <li>Full Bookkeeping & Payroll Processing</li>
+          <li>Financial Statement Preparation (IFRS)</li>
+          <li>Management Accounts & Reporting</li>
+          <li>Accounts Payable / Receivable</li>
+          <li>External Audit Preparation</li>
+        </ul>
+        <a href="#contact" class="service-link">Explore Accounting <i class="fas fa-arrow-right"></i></a>
+      </div>
+
+      <div class="service-card animate-on-scroll animate-delay-2">
+        <div class="service-icon bg-teal"><i class="fas fa-chart-line" style="color:white;"></i></div>
+        <h3>Investment Advisory</h3>
+        <p>Strategic wealth management and portfolio planning that helps you grow and protect your assets over the long term.</p>
+        <ul class="service-items">
+          <li>Wealth Management Strategy</li>
+          <li>Portfolio Construction & Review</li>
+          <li>Capital Markets Advisory (ZSE/VFEX)</li>
+          <li>Business Valuation Services</li>
+          <li>Mergers & Acquisitions Advisory</li>
+        </ul>
+        <a href="#contact" class="service-link">Explore Investment <i class="fas fa-arrow-right"></i></a>
+      </div>
+
+      <div class="service-card animate-on-scroll animate-delay-3">
+        <div class="service-icon bg-green"><i class="fas fa-file-invoice-dollar" style="color:white;"></i></div>
+        <h3>Tax Services</h3>
+        <p>Expert tax planning and compliance services to minimize your tax burden while maintaining full ZIMRA compliance.</p>
+        <ul class="service-items">
+          <li>ZIMRA Tax Planning & Strategy</li>
+          <li>Corporate & Individual Tax Returns</li>
+          <li>VAT Registration & Filing</li>
+          <li>Transfer Pricing Advisory</li>
+          <li>Tax Dispute Resolution</li>
+        </ul>
+        <a href="#contact" class="service-link">Explore Tax Services <i class="fas fa-arrow-right"></i></a>
+      </div>
+
+      <div class="service-card animate-on-scroll">
+        <div class="service-icon bg-blue"><i class="fas fa-chart-bar" style="color:white;"></i></div>
+        <h3>Business Consulting</h3>
+        <p>Strategic advisory that helps you navigate complex business challenges and unlock new opportunities for growth.</p>
+        <ul class="service-items">
+          <li>Business Plan Development</li>
+          <li>Financial Modeling & Forecasting</li>
+          <li>Market Entry Strategy</li>
+          <li>Operational Efficiency Reviews</li>
+          <li>Restructuring & Turnaround</li>
+        </ul>
+        <a href="#contact" class="service-link">Explore Consulting <i class="fas fa-arrow-right"></i></a>
+      </div>
+
+      <div class="service-card animate-on-scroll animate-delay-1">
+        <div class="service-icon bg-purple"><i class="fas fa-shield-alt" style="color:white;"></i></div>
+        <h3>Risk & Compliance</h3>
+        <p>Identify, assess and mitigate business risks to protect your enterprise and ensure regulatory adherence.</p>
+        <ul class="service-items">
+          <li>Internal Audit Services</li>
+          <li>Risk Assessment & Management</li>
+          <li>Anti-Money Laundering (AML) Compliance</li>
+          <li>Insurance Advisory</li>
+          <li>Due Diligence Reviews</li>
+        </ul>
+        <a href="#contact" class="service-link">Explore Risk & Compliance <i class="fas fa-arrow-right"></i></a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== STATS ===== -->
+<section class="stats-section">
+  <div class="stats-bg"></div>
+  <div class="container stats-content">
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:center;">
+      <div>
+        <div class="stats-eyebrow">The Sigwis Advantage</div>
+        <h2 class="stats-title">The backbone of Zimbabwe's business success</h2>
+        <p class="stats-sub">From startups to Fortune-ranked companies, Sigwis Advisory powers financial clarity at every scale.</p>
+        <div style="display:flex;gap:16px;flex-wrap:wrap;">
+          <a href="#contact" class="btn-gold"><i class="fas fa-rocket"></i> Start Your Journey</a>
+          <a href="#about" class="btn-outline-white">Meet Our Team</a>
+        </div>
+      </div>
+      <div>
+        <div class="stats-grid">
+          <div class="animate-on-scroll">
+            <div class="stat-num">500<span>+</span></div>
+            <div class="stat-label">Clients successfully served across industries</div>
+          </div>
+          <div class="animate-on-scroll animate-delay-1">
+            <div class="stat-num">15<span>+</span></div>
+            <div class="stat-label">Years of financial advisory excellence</div>
+          </div>
+          <div class="animate-on-scroll animate-delay-2">
+            <div class="stat-num">$50<span>M+</span></div>
+            <div class="stat-label">Revenue and tax savings optimized for clients</div>
+          </div>
+          <div class="animate-on-scroll animate-delay-3">
+            <div class="stat-num">99<span>%</span></div>
+            <div class="stat-label">Client satisfaction and retention rate</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== SOLUTIONS TABS ===== -->
+<section id="solutions">
+  <div class="container">
+    <div class="section-header animate-on-scroll">
+      <span class="section-label">Solutions</span>
+      <h2 class="section-title">Powering businesses of <span class="accent">all sizes.</span></h2>
+      <p class="section-subtitle">Run your business on a reliable advisory platform that adapts to your needs — from startup to enterprise.</p>
+    </div>
+
+    <div class="solutions-tabs">
+      <button class="tab-btn active" data-tab="sme">SMEs & Startups</button>
+      <button class="tab-btn" data-tab="enterprise">Enterprise</button>
+      <button class="tab-btn" data-tab="individual">Individuals</button>
+      <button class="tab-btn" data-tab="ngo">NGOs & Nonprofits</button>
+      <button class="tab-btn" data-tab="international">International</button>
+    </div>
+
+    <!-- SME Tab -->
+    <div class="tab-content active" id="tab-sme">
+      <div class="tab-info">
+        <h2>Build a foundation for your business that enables faster growth</h2>
+        <p>From registration to full financial management, we help SMEs establish strong foundations and scale confidently in Zimbabwe's dynamic economy.</p>
+        <div class="features-list">
+          <div class="feature-item">
+            <div class="feature-item-icon"><i class="fas fa-file-signature"></i></div>
+            <div><h4>Fast Company Registration</h4><p>Get your business registered with ZIMRA and the Registrar of Companies within days, not weeks.</p></div>
+          </div>
+          <div class="feature-item">
+            <div class="feature-item-icon"><i class="fas fa-calculator"></i></div>
+            <div><h4>Affordable Bookkeeping</h4><p>Monthly bookkeeping packages designed for SME budgets, with full financial statement preparation.</p></div>
+          </div>
+          <div class="feature-item">
+            <div class="feature-item-icon bg-teal"><i class="fas fa-lightbulb"></i></div>
+            <div><h4>Business Plan Development</h4><p>Bankable business plans for loan applications, investor pitches, and strategic planning.</p></div>
+          </div>
+        </div>
+        <a href="#contact" class="btn-gold"><i class="fas fa-store"></i> Explore SME Solutions</a>
+      </div>
+      <div class="tab-visual">
+        <div class="dashboard-mockup">
+          <div class="mockup-header">
+            <div class="mockup-dot" style="background:#ff5f57;"></div>
+            <div class="mockup-dot" style="background:#febc2e;"></div>
+            <div class="mockup-dot" style="background:#28c840;"></div>
+            <div style="flex:1;background:rgba(255,255,255,0.1);border-radius:4px;height:18px;margin-left:12px;"></div>
+          </div>
+          <div class="mockup-body">
+            <div style="font-size:12px;font-weight:700;color:var(--mid-gray);margin-bottom:12px;text-transform:uppercase;letter-spacing:1px;">Financial Dashboard — Acme SME</div>
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:16px;">
+              <div style="background:linear-gradient(135deg,var(--navy),#1a3a5c);border-radius:8px;padding:16px;color:white;">
+                <div style="font-size:11px;opacity:0.6;margin-bottom:4px;">Revenue (YTD)</div>
+                <div style="font-size:22px;font-weight:700;">$284,500</div>
+                <div style="font-size:11px;color:var(--gold-light);">↑ 18.4% vs last year</div>
+              </div>
+              <div style="background:linear-gradient(135deg,#24b47e,#2ed89b);border-radius:8px;padding:16px;color:white;">
+                <div style="font-size:11px;opacity:0.6;margin-bottom:4px;">Tax Saved</div>
+                <div style="font-size:22px;font-weight:700;">$12,480</div>
+                <div style="font-size:11px;opacity:0.8;">FY2025 planning</div>
+              </div>
+            </div>
+            <div class="mockup-row">
+              <span style="color:var(--mid-gray);font-size:12px;">Company Registration</span>
+              <span class="badge-success">Completed</span>
+            </div>
+            <div class="mockup-row">
+              <span style="color:var(--mid-gray);font-size:12px;">Q3 VAT Return</span>
+              <span class="badge-success">Filed</span>
+            </div>
+            <div class="mockup-row">
+              <span style="color:var(--mid-gray);font-size:12px;">Annual Audit Prep</span>
+              <span class="badge-pending">In Progress</span>
+            </div>
+            <div class="mockup-row">
+              <span style="color:var(--mid-gray);font-size:12px;">Payroll — Oct 2025</span>
+              <span class="badge-success">Processed</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Enterprise Tab -->
+    <div class="tab-content" id="tab-enterprise">
+      <div class="tab-info">
+        <h2>Transform your enterprise with agile financial infrastructure</h2>
+        <p>Large organizations trust Sigwis for complex financial management, regulatory compliance, and strategic advisory at scale.</p>
+        <div class="features-list">
+          <div class="feature-item">
+            <div class="feature-item-icon bg-navy"><i class="fas fa-sitemap"></i></div>
+            <div><h4>Group Consolidations</h4><p>Multi-entity financial consolidation and group reporting under IFRS standards.</p></div>
+          </div>
+          <div class="feature-item">
+            <div class="feature-item-icon bg-purple"><i class="fas fa-search-dollar"></i></div>
+            <div><h4>Due Diligence & M&A</h4><p>Comprehensive financial due diligence for acquisitions, mergers, and joint ventures.</p></div>
+          </div>
+          <div class="feature-item">
+            <div class="feature-item-icon bg-teal"><i class="fas fa-balance-scale"></i></div>
+            <div><h4>Transfer Pricing</h4><p>Intercompany pricing strategies and documentation to minimize global tax exposure.</p></div>
+          </div>
+        </div>
+        <a href="#contact" class="btn-gold"><i class="fas fa-industry"></i> Explore Enterprise</a>
+      </div>
+      <div class="tab-visual" style="background:var(--navy);">
+        <div style="color:white;width:100%;">
+          <div style="font-size:13px;color:var(--gold);font-weight:700;margin-bottom:20px;">ENTERPRISE DASHBOARD</div>
+          <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:20px;">
+            <div style="background:rgba(255,255,255,0.08);border-radius:8px;padding:16px;">
+              <div style="font-size:11px;color:rgba(255,255,255,0.5);margin-bottom:4px;">Group Revenue</div>
+              <div style="font-size:20px;font-weight:700;color:white;">$24.5M</div>
+            </div>
+            <div style="background:rgba(255,255,255,0.08);border-radius:8px;padding:16px;">
+              <div style="font-size:11px;color:rgba(255,255,255,0.5);margin-bottom:4px;">Entities</div>
+              <div style="font-size:20px;font-weight:700;color:white;">12</div>
+            </div>
+            <div style="background:rgba(255,255,255,0.08);border-radius:8px;padding:16px;">
+              <div style="font-size:11px;color:rgba(255,255,255,0.5);margin-bottom:4px;">Tax Efficiency</div>
+              <div style="font-size:20px;font-weight:700;color:var(--gold);">94%</div>
+            </div>
+          </div>
+          <div style="background:rgba(255,255,255,0.05);border-radius:8px;padding:16px;">
+            <div style="font-size:12px;color:var(--mid-gray);margin-bottom:12px;">Subsidiary Performance</div>
+            <div style="display:flex;flex-direction:column;gap:8px;">
+              <div style="display:flex;justify-content:space-between;font-size:13px;">
+                <span style="color:rgba(255,255,255,0.7);">Acme Harare</span>
+                <span style="color:var(--accent-green);">+12.4%</span>
+              </div>
+              <div style="display:flex;justify-content:space-between;font-size:13px;">
+                <span style="color:rgba(255,255,255,0.7);">Acme Bulawayo</span>
+                <span style="color:var(--accent-green);">+8.2%</span>
+              </div>
+              <div style="display:flex;justify-content:space-between;font-size:13px;">
+                <span style="color:rgba(255,255,255,0.7);">Acme Mutare</span>
+                <span style="color:#f59e0b;">+1.1%</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Individual Tab -->
+    <div class="tab-content" id="tab-individual">
+      <div class="tab-info">
+        <h2>Personal finance management for high-net-worth individuals</h2>
+        <p>Preserve and grow your personal wealth with bespoke investment strategies and tax-efficient planning tailored to your lifestyle goals.</p>
+        <div class="features-list">
+          <div class="feature-item">
+            <div class="feature-item-icon bg-gold"><i class="fas fa-gem"></i></div>
+            <div><h4>Private Wealth Management</h4><p>Personalized investment portfolios aligned with your risk tolerance and financial goals.</p></div>
+          </div>
+          <div class="feature-item">
+            <div class="feature-item-icon bg-green"><i class="fas fa-hand-holding-usd"></i></div>
+            <div><h4>Estate & Succession Planning</h4><p>Protect your legacy with comprehensive estate planning and succession strategies.</p></div>
+          </div>
+          <div class="feature-item">
+            <div class="feature-item-icon bg-blue"><i class="fas fa-home"></i></div>
+            <div><h4>Personal Tax Optimization</h4><p>Minimize personal income tax while maximizing legal deductions and allowances.</p></div>
+          </div>
+        </div>
+        <a href="#contact" class="btn-gold"><i class="fas fa-user-tie"></i> Explore Personal Finance</a>
+      </div>
+      <div class="tab-visual">
+        <div style="width:100%;">
+          <div style="font-size:13px;font-weight:700;color:var(--mid-gray);margin-bottom:16px;">PERSONAL PORTFOLIO</div>
+          <div style="display:flex;flex-direction:column;gap:12px;">
+            <div style="display:flex;align-items:center;gap:12px;padding:12px;border:1px solid var(--light-gray);border-radius:8px;">
+              <div style="width:8px;height:40px;background:var(--gold);border-radius:4px;"></div>
+              <div style="flex:1;"><div style="font-size:13px;font-weight:600;">ZSE Equities</div><div style="font-size:12px;color:var(--mid-gray);">$45,200 · 45%</div></div>
+              <div style="color:var(--accent-green);font-weight:700;">+22.1%</div>
+            </div>
+            <div style="display:flex;align-items:center;gap:12px;padding:12px;border:1px solid var(--light-gray);border-radius:8px;">
+              <div style="width:8px;height:40px;background:var(--navy);border-radius:4px;"></div>
+              <div style="flex:1;"><div style="font-size:13px;font-weight:600;">Treasury Bills</div><div style="font-size:12px;color:var(--mid-gray);">$30,000 · 30%</div></div>
+              <div style="color:var(--accent-green);font-weight:700;">+8.5%</div>
+            </div>
+            <div style="display:flex;align-items:center;gap:12px;padding:12px;border:1px solid var(--light-gray);border-radius:8px;">
+              <div style="width:8px;height:40px;background:var(--accent-teal);border-radius:4px;"></div>
+              <div style="flex:1;"><div style="font-size:13px;font-weight:600;">Property REITs</div><div style="font-size:12px;color:var(--mid-gray);">$25,000 · 25%</div></div>
+              <div style="color:var(--accent-green);font-weight:700;">+14.3%</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- NGO Tab -->
+    <div class="tab-content" id="tab-ngo">
+      <div class="tab-info">
+        <h2>Specialized advisory for NGOs, charities, and nonprofits</h2>
+        <p>Navigate the unique regulatory landscape of the nonprofit sector with specialized compliance, donor reporting, and grant management services.</p>
+        <div class="features-list">
+          <div class="feature-item">
+            <div class="feature-item-icon bg-green"><i class="fas fa-hands-helping"></i></div>
+            <div><h4>NGO Registration & Compliance</h4><p>PVO registration, annual reporting, and ongoing compliance with the PVO Act.</p></div>
+          </div>
+          <div class="feature-item">
+            <div class="feature-item-icon bg-blue"><i class="fas fa-donate"></i></div>
+            <div><h4>Donor Financial Reporting</h4><p>Accurate, transparent financial reporting that satisfies international donor requirements.</p></div>
+          </div>
+          <div class="feature-item">
+            <div class="feature-item-icon bg-gold"><i class="fas fa-file-contract"></i></div>
+            <div><h4>Grant Management</h4><p>End-to-end grant financial management, utilization tracking, and compliance.</p></div>
+          </div>
+        </div>
+        <a href="#contact" class="btn-gold"><i class="fas fa-heart"></i> Explore NGO Services</a>
+      </div>
+      <div class="tab-visual" style="background:var(--off-white);">
+        <div style="text-align:center;width:100%;">
+          <div style="font-size:48px;color:var(--gold);margin-bottom:16px;"><i class="fas fa-hands-helping"></i></div>
+          <div style="font-size:18px;font-weight:700;color:var(--navy);">NGO Financial Health Score</div>
+          <div style="font-size:64px;font-weight:700;color:var(--accent-green);">94/100</div>
+          <div style="font-size:14px;color:var(--mid-gray);">Excellent compliance standing</div>
+          <div style="display:flex;gap:12px;justify-content:center;margin-top:20px;flex-wrap:wrap;">
+            <span style="background:rgba(36,180,126,0.1);color:var(--accent-green);padding:6px 14px;border-radius:20px;font-size:13px;font-weight:700;">PVO Compliant ✓</span>
+            <span style="background:rgba(36,180,126,0.1);color:var(--accent-green);padding:6px 14px;border-radius:20px;font-size:13px;font-weight:700;">Donor Reports Filed ✓</span>
+            <span style="background:rgba(36,180,126,0.1);color:var(--accent-green);padding:6px 14px;border-radius:20px;font-size:13px;font-weight:700;">ZIMRA Exempt ✓</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- International Tab -->
+    <div class="tab-content" id="tab-international">
+      <div class="tab-info">
+        <h2>Expand globally with local expertise</h2>
+        <p>Cross-border advisory services for international businesses entering Zimbabwe and Zimbabwean companies expanding globally.</p>
+        <div class="features-list">
+          <div class="feature-item">
+            <div class="feature-item-icon bg-teal"><i class="fas fa-globe-africa"></i></div>
+            <div><h4>Market Entry Advisory</h4><p>Comprehensive guidance on entering the Zimbabwean market — regulatory, tax, and structural setup.</p></div>
+          </div>
+          <div class="feature-item">
+            <div class="feature-item-icon bg-orange"><i class="fas fa-exchange-alt"></i></div>
+            <div><h4>Transfer Pricing</h4><p>Intercompany pricing compliance documentation and planning for multinational groups.</p></div>
+          </div>
+          <div class="feature-item">
+            <div class="feature-item-icon bg-navy"><i class="fas fa-passport"></i></div>
+            <div><h4>Foreign Exchange Advisory</h4><p>RBZ compliance, FCA account management, and foreign currency transaction advisory.</p></div>
+          </div>
+        </div>
+        <a href="#contact" class="btn-gold"><i class="fas fa-globe"></i> Explore International</a>
+      </div>
+      <div class="tab-visual" style="background:var(--navy);">
+        <div style="width:100%;color:white;">
+          <div style="font-size:13px;color:var(--gold);font-weight:700;margin-bottom:16px;">GLOBAL REACH</div>
+          <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;font-size:12px;">
+            <div style="background:rgba(255,255,255,0.08);padding:10px;border-radius:6px;text-align:center;">
+              <div style="font-size:20px;margin-bottom:4px;">🇿🇼</div><div>Zimbabwe</div>
+            </div>
+            <div style="background:rgba(200,164,90,0.2);padding:10px;border-radius:6px;text-align:center;border:1px solid var(--gold);">
+              <div style="font-size:20px;margin-bottom:4px;">🇿🇦</div><div>South Africa</div>
+            </div>
+            <div style="background:rgba(255,255,255,0.08);padding:10px;border-radius:6px;text-align:center;">
+              <div style="font-size:20px;margin-bottom:4px;">🇬🇧</div><div>UK</div>
+            </div>
+            <div style="background:rgba(255,255,255,0.08);padding:10px;border-radius:6px;text-align:center;">
+              <div style="font-size:20px;margin-bottom:4px;">🇺🇸</div><div>USA</div>
+            </div>
+            <div style="background:rgba(255,255,255,0.08);padding:10px;border-radius:6px;text-align:center;">
+              <div style="font-size:20px;margin-bottom:4px;">🇦🇪</div><div>UAE</div>
+            </div>
+            <div style="background:rgba(255,255,255,0.08);padding:10px;border-radius:6px;text-align:center;">
+              <div style="font-size:20px;margin-bottom:4px;">🇨🇳</div><div>China</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== PROCESS ===== -->
+<section class="process-section">
+  <div class="container">
+    <div class="section-header animate-on-scroll" style="text-align:center;">
+      <span class="section-label">How It Works</span>
+      <h2 class="section-title">Realize value faster with <span class="accent">dedicated experts</span></h2>
+      <p class="section-subtitle" style="margin:0 auto 64px;">Our streamlined onboarding process ensures you get expert advisory support within 24 hours.</p>
+    </div>
+
+    <div class="process-steps">
+      <div class="process-step animate-on-scroll">
+        <div class="step-num"><i class="fas fa-comments"></i></div>
+        <h3>Initial Consultation</h3>
+        <p>Free 30-minute discovery call to understand your business needs, challenges, and goals.</p>
+      </div>
+      <div class="process-step animate-on-scroll animate-delay-1">
+        <div class="step-num"><i class="fas fa-clipboard-check"></i></div>
+        <h3>Needs Assessment</h3>
+        <p>Our experts conduct a thorough review of your current financial position and compliance status.</p>
+      </div>
+      <div class="process-step animate-on-scroll animate-delay-2">
+        <div class="step-num"><i class="fas fa-file-alt"></i></div>
+        <h3>Custom Proposal</h3>
+        <p>We design a tailored service package with transparent pricing and clear deliverables.</p>
+      </div>
+      <div class="process-step animate-on-scroll animate-delay-3">
+        <div class="step-num"><i class="fas fa-rocket"></i></div>
+        <h3>Onboarding & Delivery</h3>
+        <p>Dedicated account manager assigned. Services commence within 24–48 hours of engagement.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== WHY US ===== -->
+<section id="about">
+  <div class="container">
+    <div class="why-grid">
+      <div>
+        <span class="section-label">Why Sigwis Advisory</span>
+        <h2 class="section-title">Your <span class="accent">partner</span> in business success</h2>
+        <p class="section-subtitle">Navigating Complexity, Achieving Clarity — that's not just our tagline, it's our promise to every client we serve.</p>
+
+        <div class="why-items">
+          <div class="why-item animate-on-scroll">
+            <div class="why-icon bg-gold"><i class="fas fa-star"></i></div>
+            <div>
+              <h3>15+ Years of Excellence</h3>
+              <p>Deep expertise across all sectors of Zimbabwe's economy, from mining to agriculture, fintech to retail.</p>
+            </div>
+          </div>
+          <div class="why-item animate-on-scroll animate-delay-1">
+            <div class="why-icon bg-navy"><i class="fas fa-user-graduate"></i></div>
+            <div>
+              <h3>Certified Professionals</h3>
+              <p>Our team holds ICAZ, ACCA, CFA, and other internationally recognized certifications, ensuring world-class expertise.</p>
+            </div>
+          </div>
+          <div class="why-item animate-on-scroll animate-delay-2">
+            <div class="why-icon bg-teal"><i class="fas fa-headset"></i></div>
+            <div>
+              <h3>Dedicated Account Managers</h3>
+              <p>Every client gets a dedicated advisor who knows your business inside out and is always just a call away.</p>
+            </div>
+          </div>
+          <div class="why-item animate-on-scroll animate-delay-3">
+            <div class="why-icon bg-green"><i class="fas fa-lock"></i></div>
+            <div>
+              <h3>Confidential & Secure</h3>
+              <p>Your financial data is protected under strict professional confidentiality standards and secure digital infrastructure.</p>
+            </div>
+          </div>
+        </div>
+
+        <div style="margin-top:40px;">
+          <a href="#contact" class="btn-gold"><i class="fas fa-calendar-check"></i> Book Free Consultation</a>
+        </div>
+      </div>
+
+      <div class="why-visual animate-on-scroll">
+        <!-- Company info card -->
+        <div style="background:white;border-radius:var(--radius-lg);padding:32px;border:1px solid var(--light-gray);box-shadow:var(--shadow-md);">
+          <div style="display:flex;align-items:center;gap:16px;margin-bottom:28px;">
+            <img src="logo.jpg" alt="Sigwis" style="height:50px;width:auto;object-fit:contain;" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex'">
+            <div style="display:none;align-items:center;gap:10px;">
+              <div style="width:48px;height:48px;background:var(--gold-gradient);border-radius:10px;display:flex;align-items:center;justify-content:center;">
+                <i class="fas fa-globe" style="color:var(--navy);font-size:22px;"></i>
+              </div>
+              <div>
+                <div style="font-size:18px;font-weight:800;color:var(--navy);">SIGWIS</div>
+                <div style="font-size:11px;color:var(--gold-dark);font-weight:600;letter-spacing:1px;">ADVISORY SERVICES</div>
+              </div>
+            </div>
+          </div>
+
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:24px;">
+            <div style="background:var(--off-white);border-radius:8px;padding:16px;text-align:center;">
+              <div style="font-size:28px;font-weight:700;color:var(--navy);">500+</div>
+              <div style="font-size:12px;color:var(--mid-gray);">Happy Clients</div>
+            </div>
+            <div style="background:var(--off-white);border-radius:8px;padding:16px;text-align:center;">
+              <div style="font-size:28px;font-weight:700;color:var(--gold-dark);">15+</div>
+              <div style="font-size:12px;color:var(--mid-gray);">Years Active</div>
+            </div>
+          </div>
+
+          <div style="font-size:14px;color:var(--navy-light);line-height:1.7;margin-bottom:20px;">
+            Sigwis Advisory Services Private Limited is a registered advisory firm based in Harare, Zimbabwe, serving clients across all provinces and internationally.
+          </div>
+
+          <div style="display:flex;flex-direction:column;gap:10px;">
+            <div style="display:flex;align-items:center;gap:10px;font-size:13px;color:var(--navy-light);">
+              <i class="fas fa-map-marker-alt" style="color:var(--gold);width:16px;"></i>
+              15144 Cornald Road, Sunningdale 2, Harare, Zimbabwe
+            </div>
+            <div style="display:flex;align-items:center;gap:10px;font-size:13px;color:var(--navy-light);">
+              <i class="fas fa-phone" style="color:var(--gold);width:16px;"></i>
+              +263 712 731 477
+            </div>
+            <div style="display:flex;align-items:center;gap:10px;font-size:13px;color:var(--navy-light);">
+              <i class="fas fa-envelope" style="color:var(--gold);width:16px;"></i>
+              sigwisadvisory@gmail.com
+            </div>
+            <div style="display:flex;align-items:center;gap:10px;font-size:13px;color:var(--navy-light);">
+              <i class="fas fa-globe" style="color:var(--gold);width:16px;"></i>
+              www.sigwis.com
+            </div>
+          </div>
+        </div>
+
+        <!-- Certifications -->
+        <div style="margin-top:20px;display:flex;gap:12px;flex-wrap:wrap;">
+          <div style="background:white;border:1px solid var(--light-gray);border-radius:8px;padding:10px 16px;display:flex;align-items:center;gap:8px;font-size:13px;font-weight:600;color:var(--navy);">
+            <i class="fas fa-certificate" style="color:var(--gold);"></i> ICAZ Member
+          </div>
+          <div style="background:white;border:1px solid var(--light-gray);border-radius:8px;padding:10px 16px;display:flex;align-items:center;gap:8px;font-size:13px;font-weight:600;color:var(--navy);">
+            <i class="fas fa-shield-check" style="color:var(--accent-green);"></i> ZIMRA Approved
+          </div>
+          <div style="background:white;border:1px solid var(--light-gray);border-radius:8px;padding:10px 16px;display:flex;align-items:center;gap:8px;font-size:13px;font-weight:600;color:var(--navy);">
+            <i class="fas fa-award" style="color:var(--gold);"></i> ACCA Partner
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== TESTIMONIALS ===== -->
+<section class="testimonials-section">
+  <div class="container" style="margin-bottom:48px;">
+    <span class="section-label" style="color:var(--gold);">Client Stories</span>
+    <h2 class="testimonials-title">Businesses that trust Sigwis</h2>
+    <p class="testimonials-sub">"With Sigwis, we have a dedicated financial partner to help our business navigate complexity and achieve clarity at every stage of growth."</p>
+  </div>
+
+  <div class="testimonials-track-wrapper">
+    <div class="testimonials-track">
+      <!-- Set 1 -->
+      <div class="testimonial-card">
+        <div class="testimonial-stars">★★★★★</div>
+        <p class="testimonial-text">"Sigwis transformed our financial management. Their tax planning alone saved us over $40,000 in the first year. Truly exceptional professionals."</p>
+        <div class="testimonial-author">
+          <div class="testimonial-avatar">TM</div>
+          <div>
+            <div class="testimonial-name">Tendai Moyo</div>
+            <div class="testimonial-company">CEO, TechZim Solutions</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="testimonial-card">
+        <div class="testimonial-stars">★★★★★</div>
+        <p class="testimonial-text">"From company registration to ongoing bookkeeping, Sigwis has been with us every step of the way. They make running a business in Zimbabwe so much easier."</p>
+        <div class="testimonial-author">
+          <div class="testimonial-avatar">SN</div>
+          <div>
+            <div class="testimonial-name">Sikhanyisiwe Ndlovu</div>
+            <div class="testimonial-company">Founder, Harvest Fresh Organics</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="testimonial-card">
+        <div class="testimonial-stars">★★★★★</div>
+        <p class="testimonial-text">"The investment advisory team at Sigwis helped us grow our portfolio by 24% in 2024. Their knowledge of Zimbabwean markets is unmatched."</p>
+        <div class="testimonial-author">
+          <div class="testimonial-avatar">JK</div>
+          <div>
+            <div class="testimonial-name">James Khumalo</div>
+            <div class="testimonial-company">Director, Khumalo Family Office</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="testimonial-card">
+        <div class="testimonial-stars">★★★★★</div>
+        <p class="testimonial-text">"Sigwis handled our NGO registration and donor reporting flawlessly. Our international funders were impressed by the quality of our financial reports."</p>
+        <div class="testimonial-author">
+          <div class="testimonial-avatar">AM</div>
+          <div>
+            <div class="testimonial-name">Anita Mutasa</div>
+            <div class="testimonial-company">Executive Director, ZimHealth Foundation</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="testimonial-card">
+        <div class="testimonial-stars">★★★★★</div>
+        <p class="testimonial-text">"As a foreign investor entering Zimbabwe, Sigwis was our first call. Their market entry guidance was invaluable and we got established in record time."</p>
+        <div class="testimonial-author">
+          <div class="testimonial-avatar">RO</div>
+          <div>
+            <div class="testimonial-name">Robert Osei</div>
+            <div class="testimonial-company">MD, Ghana-Zim Trade Partners</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="testimonial-card">
+        <div class="testimonial-stars">★★★★★</div>
+        <p class="testimonial-text">"The Sigwis team is always available, professional and proactive. They spotted a compliance issue before it became a problem. That's the kind of advisory you need."</p>
+        <div class="testimonial-author">
+          <div class="testimonial-avatar">FZ</div>
+          <div>
+            <div class="testimonial-name">Fatima Zimba</div>
+            <div class="testimonial-company">CFO, Zimba Retail Group</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Duplicate for loop -->
+      <div class="testimonial-card">
+        <div class="testimonial-stars">★★★★★</div>
+        <p class="testimonial-text">"Sigwis transformed our financial management. Their tax planning alone saved us over $40,000 in the first year. Truly exceptional professionals."</p>
+        <div class="testimonial-author">
+          <div class="testimonial-avatar">TM</div>
+          <div>
+            <div class="testimonial-name">Tendai Moyo</div>
+            <div class="testimonial-company">CEO, TechZim Solutions</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="testimonial-card">
+        <div class="testimonial-stars">★★★★★</div>
+        <p class="testimonial-text">"From company registration to ongoing bookkeeping, Sigwis has been with us every step of the way. They make running a business in Zimbabwe so much easier."</p>
+        <div class="testimonial-author">
+          <div class="testimonial-avatar">SN</div>
+          <div>
+            <div class="testimonial-name">Sikhanyisiwe Ndlovu</div>
+            <div class="testimonial-company">Founder, Harvest Fresh Organics</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="testimonial-card">
+        <div class="testimonial-stars">★★★★★</div>
+        <p class="testimonial-text">"The investment advisory team at Sigwis helped us grow our portfolio by 24% in 2024. Their knowledge of Zimbabwean markets is unmatched."</p>
+        <div class="testimonial-author">
+          <div class="testimonial-avatar">JK</div>
+          <div>
+            <div class="testimonial-name">James Khumalo</div>
+            <div class="testimonial-company">Director, Khumalo Family Office</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== PRICING ===== -->
+<section class="pricing-section" id="pricing">
+  <div class="container">
+    <div class="section-header animate-on-scroll" style="text-align:center;">
+      <span class="section-label">Transparent Pricing</span>
+      <h2 class="section-title">Accelerate growth with <span class="accent">Sigwis Advisory</span></h2>
+      <p class="section-subtitle" style="margin:0 auto 16px;">Simple, transparent pricing. No hidden fees. Cancel anytime.</p>
+    </div>
+
+    <!-- Toggle -->
+    <div style="text-align:center;margin-bottom:48px;">
+      <div style="display:inline-flex;background:white;border:1px solid var(--light-gray);border-radius:32px;padding:4px;">
+        <button class="billing-toggle active" id="monthlyBtn" onclick="toggleBilling('monthly')" style="padding:8px 24px;border-radius:28px;border:none;cursor:pointer;font-size:14px;font-weight:600;font-family:inherit;background:var(--navy);color:white;transition:all 0.3s;">Monthly</button>
+        <button class="billing-toggle" id="annualBtn" onclick="toggleBilling('annual')" style="padding:8px 24px;border-radius:28px;border:none;cursor:pointer;font-size:14px;font-weight:600;font-family:inherit;background:none;color:var(--mid-gray);transition:all 0.3s;">Annual <span style="font-size:11px;background:rgba(36,180,126,0.15);color:var(--accent-green);padding:2px 8px;border-radius:10px;margin-left:4px;">Save 20%</span></button>
+      </div>
+    </div>
+
+    <div class="pricing-grid">
+      <!-- Starter -->
+      <div class="pricing-card animate-on-scroll">
+        <div class="pricing-name">Starter</div>
+        <div class="pricing-price" id="starter-price">$150</div>
+        <div class="pricing-period">/month · Billed monthly</div>
+        <div class="pricing-desc">Perfect for sole traders and micro businesses just getting started.</div>
+        <ul class="pricing-features">
+          <li>Monthly bookkeeping (up to 50 transactions)</li>
+          <li>Annual tax return filing</li>
+          <li>ZIMRA registration assistance</li>
+          <li>1 entity support</li>
+          <li>Email support</li>
+          <li>Quarterly financial review</li>
+        </ul>
+        <a href="#contact" class="btn-outline" style="width:100%;justify-content:center;">Get Started</a>
+      </div>
+
+      <!-- Professional (Featured) -->
+      <div class="pricing-card featured animate-on-scroll animate-delay-1">
+        <div class="pricing-badge">Most Popular</div>
+        <div class="pricing-name">Professional</div>
+        <div class="pricing-price" id="pro-price">$450</div>
+        <div class="pricing-period">/month · Billed monthly</div>
+        <div class="pricing-desc">The complete solution for growing SMEs that need comprehensive financial management.</div>
+        <ul class="pricing-features">
+          <li>Full bookkeeping & payroll (unlimited)</li>
+          <li>Monthly financial statements</li>
+          <li>Quarterly VAT returns</li>
+          <li>Annual tax planning & filing</li>
+          <li>Company secretarial services</li>
+          <li>Dedicated account manager</li>
+          <li>Priority phone & WhatsApp support</li>
+          <li>Investment advisory (basic)</li>
+        </ul>
+        <a href="#contact" class="btn-gold" style="width:100%;justify-content:center;"><i class="fas fa-arrow-right"></i> Get Started</a>
+      </div>
+
+      <!-- Enterprise -->
+      <div class="pricing-card animate-on-scroll animate-delay-2">
+        <div class="pricing-name">Enterprise</div>
+        <div class="pricing-price">Custom</div>
+        <div class="pricing-period">Tailored to your needs</div>
+        <div class="pricing-desc">For large organizations with complex, multi-entity requirements and specialized needs.</div>
+        <ul class="pricing-features">
+          <li>Everything in Professional, plus:</li>
+          <li>Group consolidations (multi-entity)</li>
+          <li>Transfer pricing documentation</li>
+          <li>M&A advisory & due diligence</li>
+          <li>Senior partner access</li>
+          <li>On-site support visits</li>
+          <li>Board reporting packages</li>
+          <li>24/7 emergency support</li>
+        </ul>
+        <a href="#contact" class="btn-primary" style="width:100%;justify-content:center;padding:14px;">Contact Sales</a>
+      </div>
+    </div>
+
+    <div style="text-align:center;margin-top:48px;padding:32px;background:white;border-radius:var(--radius-lg);border:1px solid var(--light-gray);">
+      <p style="font-size:15px;color:var(--navy-light);">
+        <i class="fas fa-info-circle" style="color:var(--gold);"></i>
+        All plans include a <strong>free 30-minute consultation</strong>. Not sure which plan is right for you?
+        <a href="#contact" style="color:var(--gold-dark);font-weight:700;text-decoration:none;">Talk to an advisor →</a>
+      </p>
+    </div>
+  </div>
+</section>
+
+<!-- ===== INSIGHTS ===== -->
+<section id="insights">
+  <div class="container">
+    <div style="display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:48px;flex-wrap:wrap;gap:20px;">
+      <div>
+        <span class="section-label">Insights & Resources</span>
+        <h2 class="section-title">What's happening in <span class="accent">Zimbabwe business</span></h2>
+      </div>
+      <a href="#" class="btn-outline">View All Articles</a>
+    </div>
+
+    <div class="insights-grid">
+      <div class="insight-card animate-on-scroll">
+        <div class="insight-img">
+          <img src="https://images.unsplash.com/photo-1554224155-6726b3ff858f?w=600&q=80" alt="Tax Planning" loading="lazy">
+        </div>
+        <div class="insight-body">
+          <span class="insight-tag">Tax Advisory</span>
+          <h3 class="insight-title">ZIMRA 2025 Tax Changes: What Every Business Owner Needs to Know</h3>
+          <p class="insight-excerpt">A comprehensive breakdown of the key tax amendments affecting Zimbabwean businesses in the 2025 fiscal year, including new VAT thresholds and corporate tax rates.</p>
+          <div class="insight-meta">
+            <i class="far fa-clock"></i> 8 min read · January 15, 2025
+          </div>
+        </div>
+      </div>
+
+      <div class="insight-card animate-on-scroll animate-delay-1">
+        <div class="insight-img">
+          <img src="https://images.unsplash.com/photo-1611974789855-9c2a0a7236a3?w=600&q=80" alt="Investment" loading="lazy">
+        </div>
+        <div class="insight-body">
+          <span class="insight-tag">Investment</span>
+          <h3 class="insight-title">ZSE vs VFEX: Which Exchange Is Right for Your Investment Strategy?</h3>
+          <p class="insight-excerpt">An in-depth analysis of Zimbabwe's two stock exchanges, comparing performance, listing requirements, and what each means for investor returns in 2025.</p>
+          <div class="insight-meta">
+            <i class="far fa-clock"></i> 10 min read · February 3, 2025
+          </div>
+        </div>
+      </div>
+
+      <div class="insight-card animate-on-scroll animate-delay-2">
+        <div class="insight-img">
+          <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=600&q=80" alt="Business" loading="lazy">
+        </div>
+        <div class="insight-body">
+          <span class="insight-tag">Business Setup</span>
+          <h3 class="insight-title">Complete Guide to Registering a Private Company in Zimbabwe (2025)</h3>
+          <p class="insight-excerpt">Step-by-step guide covering everything from choosing your company structure to ZIMRA registration, opening bank accounts, and getting your first clients.</p>
+          <div class="insight-meta">
+            <i class="far fa-clock"></i> 12 min read · March 10, 2025
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== FAQ ===== -->
+<section style="background:var(--off-white);">
+  <div class="container">
+    <div class="section-header animate-on-scroll" style="text-align:center;">
+      <span class="section-label">FAQ</span>
+      <h2 class="section-title">Frequently Asked <span class="accent">Questions</span></h2>
+      <p class="section-subtitle" style="margin:0 auto 64px;">Everything you need to know about working with Sigwis Advisory Services.</p>
+    </div>
+
+    <div class="faq-grid">
+      <div class="faq-item">
+        <button class="faq-question">How quickly can you get my company registered? <i class="fas fa-chevron-down"></i></button>
+        <div class="faq-answer">We can typically complete company registration with the Registrar of Companies within 3–5 business days. For clients who need faster turnaround, we offer an expedited service (additional fees apply) that can process within 24–48 hours.</div>
+      </div>
+
+      <div class="faq-item">
+        <button class="faq-question">Do you work with businesses outside of Harare? <i class="fas fa-chevron-down"></i></button>
+        <div class="faq-answer">Absolutely! We serve clients across all provinces of Zimbabwe — Harare, Bulawayo, Mutare, Gweru, Kadoma, and beyond. We also serve international clients remotely via our secure digital platforms and video conferencing.</div>
+      </div>
+
+      <div class="faq-item">
+        <button class="faq-question">What accounting software do you use? <i class="fas fa-chevron-down"></i></button>
+        <div class="faq-answer">We work with all major accounting platforms including Pastel, Sage, QuickBooks, Xero, and Zoho Books. We can also work with your existing software or recommend the best solution for your business size and budget.</div>
+      </div>
+
+      <div class="faq-item">
+        <button class="faq-question">How do your fees work — are there hidden charges? <i class="fas fa-chevron-down"></i></button>
+        <div class="faq-answer">We believe in complete transparency. Our pricing is fixed and agreed upfront in a Service Level Agreement (SLA). There are no hidden fees. For project-based work outside your monthly package, you'll always receive a quote before we commence any additional work.</div>
+      </div>
+
+      <div class="faq-item">
+        <button class="faq-question">Can you help us with ZIMRA compliance and tax disputes? <i class="fas fa-chevron-down"></i></button>
+        <div class="faq-answer">Yes, we have extensive experience representing clients before ZIMRA for objections, audits, and appeals. Our team includes experienced tax practitioners who can negotiate effectively on your behalf and resolve disputes efficiently.</div>
+      </div>
+
+      <div class="faq-item">
+        <button class="faq-question">What's included in the free consultation? <i class="fas fa-chevron-down"></i></button>
+        <div class="faq-answer">Our free 30-minute consultation covers an overview of your business needs, a preliminary assessment of your compliance status, initial recommendations, and a discussion of which service package would best fit your requirements. There's no obligation to proceed.</div>
+      </div>
+
+      <div class="faq-item">
+        <button class="faq-question">Do you handle payroll in both ZWG and USD? <i class="fas fa-chevron-down"></i></button>
+        <div class="faq-answer">Yes, we process payroll in both Zimbabwe Gold (ZWG) and foreign currency (USD), ensuring full compliance with current RBZ regulations and statutory deductions including NSSA, PAYE, and medical aid contributions.</div>
+      </div>
+
+      <div class="faq-item">
+        <button class="faq-question">How do I get started with Sigwis? <i class="fas fa-chevron-down"></i></button>
+        <div class="faq-answer">Simply fill out our contact form below, send us a WhatsApp message on +263 712 731 477, or email us at sigwisadvisory@gmail.com. We'll schedule your free consultation within 24 hours and get you onboarded quickly.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== CTA ===== -->
+<section class="cta-section">
+  <div class="cta-bg"></div>
+  <div class="container cta-content">
+    <span class="section-label" style="color:var(--gold);display:block;text-align:center;margin-bottom:16px;">Ready to Get Started?</span>
+    <h2 class="cta-title">Ready to navigate complexity <br>and achieve clarity?</h2>
+    <p class="cta-sub">Create an account instantly, or contact us to design a custom advisory package for your business. Get expert support from day one.</p>
+
+    <div class="cta-buttons">
+      <a href="#contact" class="btn-gold"><i class="fas fa-rocket"></i> Start for Free</a>
+      <a href="tel:+263712731477" class="btn-outline-white"><i class="fas fa-phone"></i> Call Us Now</a>
+    </div>
+
+    <div class="cta-features">
+      <div class="cta-feature"><i class="fas fa-check-circle"></i> No setup fees</div>
+      <div class="cta-feature"><i class="fas fa-check-circle"></i> Free 30-min consultation</div>
+      <div class="cta-feature"><i class="fas fa-check-circle"></i> Cancel anytime</div>
+      <div class="cta-feature"><i class="fas fa-check-circle"></i> 100% ZIMRA compliant</div>
+      <div class="cta-feature"><i class="fas fa-check-circle"></i> Dedicated advisor assigned</div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== CONTACT ===== -->
+<section id="contact">
+  <div class="container">
+    <div class="contact-grid">
+      <div>
+        <span class="section-label">Get In Touch</span>
+        <h2 style="font-size:40px;font-weight:700;color:var(--navy);margin-bottom:20px;line-height:1.2;">Let's build your <span style="color:var(--gold-dark);">financial future</span> together</h2>
+        <p style="font-size:16px;color:var(--navy-light);margin-bottom:40px;line-height:1.7;">Our experts are ready to help you navigate Zimbabwe's business landscape with confidence and clarity.</p>
+
+        <div class="contact-details">
+          <div class="contact-detail">
+            <div class="contact-detail-icon"><i class="fas fa-map-marker-alt"></i></div>
+            <div>
+              <h4>Visit Our Office</h4>
+              <p>15144 Cornald Road, Sunningdale 2, Harare, Zimbabwe</p>
+              <p style="margin-top:4px;font-size:12px;color:var(--mid-gray);">Also: 2598 Sable Way, Mshumavale, Kadoma</p>
+            </div>
+          </div>
+          <div class="contact-detail">
+            <div class="contact-detail-icon"><i class="fas fa-phone"></i></div>
+            <div>
+              <h4>Call or WhatsApp</h4>
+              <p>+263 712 731 477</p>
+              <p style="margin-top:4px;font-size:12px;color:var(--mid-gray);">Mon–Fri 8:00AM – 5:00PM CAT</p>
+            </div>
+          </div>
+          <div class="contact-detail">
+            <div class="contact-detail-icon"><i class="fas fa-envelope"></i></div>
+            <div>
+              <h4>Email Us</h4>
+              <p>sigwisadvisory@gmail.com</p>
+              <p style="margin-top:4px;font-size:12px;color:var(--mid-gray);">We respond within 4 business hours</p>
+            </div>
+          </div>
+          <div class="contact-detail">
+            <div class="contact-detail-icon"><i class="fas fa-globe"></i></div>
+            <div>
+              <h4>Website</h4>
+              <p>www.sigwis.com</p>
+              <p style="margin-top:4px;font-size:12px;color:var(--mid-gray);">Online portal & client resources</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Social Links -->
+        <div style="margin-top:32px;">
+          <div style="font-size:13px;font-weight:700;color:var(--navy);margin-bottom:12px;">Follow Us</div>
+          <div style="display:flex;gap:12px;">
+            <a href="#" style="width:40px;height:40px;border-radius:8px;background:var(--off-white);border:1px solid var(--light-gray);display:flex;align-items:center;justify-content:center;color:var(--navy);font-size:16px;text-decoration:none;transition:all 0.3s;" onmouseover="this.style.background='#1877f2';this.style.color='white'" onmouseout="this.style.background='var(--off-white)';this.style.color='var(--navy)'"><i class="fab fa-facebook-f"></i></a>
+            <a href="#" style="width:40px;height:40px;border-radius:8px;background:var(--off-white);border:1px solid var(--light-gray);display:flex;align-items:center;justify-content:center;color:var(--navy);font-size:16px;text-decoration:none;transition:all 0.3s;" onmouseover="this.style.background='#1da1f2';this.style.color='white'" onmouseout="this.style.background='var(--off-white)';this.style.color='var(--navy)'"><i class="fab fa-twitter"></i></a>
+            <a href="#" style="width:40px;height:40px;border-radius:8px;background:var(--off-white);border:1px solid var(--light-gray);display:flex;align-items:center;justify-content:center;color:var(--navy);font-size:16px;text-decoration:none;transition:all 0.3s;" onmouseover="this.style.background='#0a66c2';this.style.color='white'" onmouseout="this.style.background='var(--off-white)';this.style.color='var(--navy)'"><i class="fab fa-linkedin-in"></i></a>
+            <a href="https://wa.me/263712731477" style="width:40px;height:40px;border-radius:8px;background:var(--off-white);border:1px solid var(--light-gray);display:flex;align-items:center;justify-content:center;color:var(--navy);font-size:16px;text-decoration:none;transition:all 0.3s;" onmouseover="this.style.background='#25d366';this.style.color='white'" onmouseout="this.style.background='var(--off-white)';this.style.color='var(--navy)'"><i class="fab fa-whatsapp"></i></a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Form -->
+      <div class="contact-form animate-on-scroll">
+        <h3>Book Your Free Consultation</h3>
+        <div class="form-row">
+          <div class="form-group">
+            <label>First Name *</label>
+            <input type="text" placeholder="Tendai">
+          </div>
+          <div class="form-group">
+            <label>Last Name *</label>
+            <input type="text" placeholder="Moyo">
+          </div>
+        </div>
+        <div class="form-group">
+          <label>Business Email *</label>
+          <input type="email" placeholder="tendai@company.co.zw">
+        </div>
+        <div class="form-group">
+          <label>Phone / WhatsApp *</label>
+          <input type="tel" placeholder="+263 7XX XXX XXX">
+        </div>
+        <div class="form-group">
+          <label>Company Name</label>
+          <input type="text" placeholder="Acme Zimbabwe Pvt Ltd">
+        </div>
+        <div class="form-group">
+          <label>Service Required *</label>
+          <select>
+            <option value="">Select a service...</option>
+            <option>Secretarial / Company Registration</option>
+            <option>Accounting & Bookkeeping</option>
+            <option>Tax Planning & Compliance</option>
+            <option>Investment Advisory</option>
+            <option>Business Consulting</option>
+            <option>Risk & Compliance</option>
+            <option>Multiple Services</option>
+            <option>Other / Not Sure</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Tell us about your needs</label>
+          <textarea placeholder="Please describe your business, current challenges, and what you're hoping to achieve with Sigwis Advisory..."></textarea>
+        </div>
+        <button onclick="submitForm()" class="btn-gold" style="width:100%;justify-content:center;padding:16px;font-size:16px;">
+          <i class="fas fa-paper-plane"></i> Send Message & Book Consultation
+        </button>
+        <p style="font-size:12px;color:var(--mid-gray);margin-top:12px;text-align:center;">
+          <i class="fas fa-lock"></i> Your information is 100% confidential. We'll respond within 24 hours.
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== FOOTER ===== -->
+<footer>
+  <div class="container">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <img src="logo.jpg" alt="Sigwis Advisory" style="height:40px;width:auto;object-fit:contain;filter:brightness(10);" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex'">
+        <div style="display:none;align-items:center;gap:10px;">
+          <div style="width:40px;height:40px;background:var(--gold-gradient);border-radius:8px;display:flex;align-items:center;justify-content:center;">
+            <i class="fas fa-globe" style="color:var(--navy);font-size:18px;"></i>
+          </div>
+          <div>
+            <div style="font-size:16px;font-weight:800;color:white;letter-spacing:-0.3px;">SIGWIS</div>
+            <div style="font-size:10px;color:var(--gold);font-weight:600;letter-spacing:1.5px;">ADVISORY SERVICES</div>
+          </div>
+        </div>
+        <p>Navigating Complexity, Achieving Clarity. Zimbabwe's most trusted financial advisory firm since 2009.</p>
+        <div class="footer-social">
+          <a href="#" class="social-btn"><i class="fab fa-facebook-f"></i></a>
+          <a href="#" class="social-btn"><i class="fab fa-twitter"></i></a>
+          <a href="#" class="social-btn"><i class="fab fa-linkedin-in"></i></a>
+          <a href="https://wa.me/263712731477" class="social-btn"><i class="fab fa-whatsapp"></i></a>
+        </div>
+      </div>
+
+      <div class="footer-col">
+        <h4>Services</h4>
+        <ul class="footer-links">
+          <li><a href="#">Secretarial Work</a></li>
+          <li><a href="#">Accounting Services</a></li>
+          <li><a href="#">Investment Advisory</a></li>
+          <li><a href="#">Tax Services</a></li>
+          <li><a href="#">Business Consulting</a></li>
+          <li><a href="#">Risk & Compliance</a></li>
+          <li><a href="#">Payroll Processing</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h4>Solutions</h4>
+        <ul class="footer-links">
+          <li><a href="#">SMEs & Startups</a></li>
+          <li><a href="#">Enterprise</a></li>
+          <li><a href="#">Individuals</a></li>
+          <li><a href="#">NGOs & Nonprofits</a></li>
+          <li><a href="#">International Clients</a></li>
+          <li><a href="#">Mining Sector</a></li>
+          <li><a href="#">Agriculture</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h4>Resources</h4>
+        <ul class="footer-links">
+          <li><a href="#">Insights & Articles</a></li>
+          <li><a href="#">Tax Calculators</a></li>
+          <li><a href="#">Business Guides</a></li>
+          <li><a href="#">ZIMRA Updates</a></li>
+          <li><a href="#">Client Portal</a></li>
+          <li><a href="#">FAQs</a></li>
+          <li><a href="#">Download Forms</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h4>Company</h4>
+        <ul class="footer-links">
+          <li><a href="#">About Us</a></li>
+          <li><a href="#">Our Team</a></li>
+          <li><a href="#">Careers</a></li>
+          <li><a href="#">Contact</a></li>
+          <li><a href="#">Privacy Policy</a></li>
+          <li><a href="#">Terms of Service</a></li>
+        </ul>
+        <div style="margin-top:24px;">
+          <div style="font-size:12px;color:rgba(255,255,255,0.4);margin-bottom:8px;">CONTACT</div>
+          <div style="font-size:13px;color:rgba(255,255,255,0.6);margin-bottom:4px;display:flex;align-items:center;gap:6px;">
+            <i class="fas fa-phone" style="color:var(--gold);font-size:11px;"></i> +263 712 731 477
+          </div>
+          <div style="font-size:13px;color:rgba(255,255,255,0.6);display:flex;align-items:center;gap:6px;">
+            <i class="fas fa-envelope" style="color:var(--gold);font-size:11px;"></i> sigwisadvisory@gmail.com
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <div class="footer-bottom-left">
+        <span class="footer-copy">© 2025 Sigwis Advisory Services (Private) Limited. All rights reserved.</span>
+        <span class="footer-copy" style="display:flex;align-items:center;gap:6px;">
+          <i class="fas fa-map-marker-alt" style="color:var(--gold);"></i> Harare, Zimbabwe
+        </span>
+      </div>
+      <div class="footer-bottom-links">
+        <a href="#">Privacy</a>
+        <a href="#">Terms</a>
+        <a href="#">Sitemap</a>
+        <a href="#">Accessibility</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<!-- Scroll to top -->
+<button class="scroll-top" id="scrollTop" onclick="window.scrollTo({top:0,behavior:'smooth'})">
+  <i class="fas fa-chevron-up"></i>
+</button>
+
+<!-- Cookie Banner -->
+<div class="cookie-banner" id="cookieBanner">
+  <div class="cookie-text">
+    We use cookies to enhance your experience. By continuing to use this site, you agree to our <a href="#">Cookie Policy</a>.
+  </div>
+  <div class="cookie-buttons">
+    <button onclick="document.getElementById('cookieBanner').classList.add('hidden')" style="background:none;border:1px solid rgba(255,255,255,0.3);color:rgba(255,255,255,0.7);padding:8px 16px;border-radius:6px;cursor:pointer;font-family:inherit;font-size:13px;">Decline</button>
+    <button onclick="document.getElementById('cookieBanner').classList.add('hidden')" style="background:var(--gold);color:var(--navy);border:none;padding:8px 16px;border-radius:6px;cursor:pointer;font-family:inherit;font-size:13px;font-weight:700;">Accept All</button>
+  </div>
+</div>
+
+<script>
+  // ===== NAVBAR SCROLL =====
+  const navbar = document.getElementById('navbar');
+  const scrollTopBtn = document.getElementById('scrollTop');
+
+  window.addEventListener('scroll', () => {
+    if (window.scrollY > 50) {
+      navbar.classList.add('scrolled');
+      scrollTopBtn.classList.add('visible');
+    } else {
+      navbar.classList.remove('scrolled');
+      scrollTopBtn.classList.remove('visible');
+    }
+  });
+
+  // ===== HAMBURGER MENU =====
+  const hamburger = document.getElementById('hamburger');
+  const mobileMenu = document.getElementById('mobileMenu');
+
+  hamburger.addEventListener('click', () => {
+    mobileMenu.classList.toggle('open');
+    const spans = hamburger.querySelectorAll('span');
+    if (mobileMenu.classList.contains('open')) {
+      spans[0].style.transform = 'rotate(45deg) translate(5px, 5px)';
+      spans[1].style.opacity = '0';
+      spans[2].style.transform = 'rotate(-45deg) translate(5px, -5px)';
+    } else {
+      spans[0].style.transform = '';
+      spans[1].style.opacity = '';
+      spans[2].style.transform = '';
+    }
+  });
+
+  document.querySelectorAll('.mobile-nav-links a').forEach(a => {
+    a.addEventListener('click', () => {
+      mobileMenu.classList.remove('open');
+    });
+  });
+
+  // ===== TABS =====
+  const tabBtns = document.querySelectorAll('.tab-btn');
+  const tabContents = document.querySelectorAll('.tab-content');
+
+  tabBtns.forEach(btn => {
+    btn.addEventListener('click', () => {
+      const target = btn.dataset.tab;
+      tabBtns.forEach(b => b.classList.remove('active'));
+      tabContents.forEach(c => c.classList.remove('active'));
+      btn.classList.add('active');
+      document.getElementById(`tab-${target}`).classList.add('active');
+    });
+  });
+
+  // ===== FAQ =====
+  document.querySelectorAll('.faq-question').forEach(q => {
+    q.addEventListener('click', () => {
+      const item = q.closest('.faq-item');
+      const isOpen = item.classList.contains('open');
+      document.querySelectorAll('.faq-item').forEach(i => i.classList.remove('open'));
+      if (!isOpen) item.classList.add('open');
+    });
+  });
+
+  // ===== BILLING TOGGLE =====
+  function toggleBilling(type) {
+    const monthlyBtn = document.getElementById('monthlyBtn');
+    const annualBtn = document.getElementById('annualBtn');
+    const starterPrice = document.getElementById('starter-price');
+    const proPrice = document.getElementById('pro-price');
+
+    if (type === 'annual') {
+      monthlyBtn.style.background = 'none';
+      monthlyBtn.style.color = 'var(--mid-gray)';
+      annualBtn.style.background = 'var(--navy)';
+      annualBtn.style.color = 'white';
+      starterPrice.textContent = '$120';
+      proPrice.textContent = '$360';
+    } else {
+      monthlyBtn.style.background = 'var(--navy)';
+      monthlyBtn.style.color = 'white';
+      annualBtn.style.background = 'none';
+      annualBtn.style.color = 'var(--mid-gray)';
+      starterPrice.textContent = '$150';
+      proPrice.textContent = '$450';
+    }
+  }
+
+  // ===== CONTACT FORM =====
+  function submitForm() {
+    const btn = event.currentTarget;
+    btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Sending...';
+    btn.disabled = true;
+    setTimeout(() => {
+      btn.innerHTML = '<i class="fas fa-check"></i> Message Sent! We\'ll call you within 24hrs';
+      btn.style.background = 'var(--accent-green)';
+      setTimeout(() => {
+        btn.innerHTML = '<i class="fas fa-paper-plane"></i> Send Message & Book Consultation';
+        btn.style.background = '';
+        btn.disabled = false;
+      }, 5000);
+    }, 2000);
+  }
+
+  // ===== SCROLL ANIMATIONS =====
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visible');
+      }
+    });
+  }, { threshold: 0.1, rootMargin: '0px 0px -50px 0px' });
+
+  document.querySelectorAll('.animate-on-scroll').forEach(el => {
+    observer.observe(el);
+  });
+
+  // ===== COUNTER ANIMATION =====
+  function animateCounter(el, target, suffix = '') {
+    let start = 0;
+    const duration = 2000;
+    const step = target / (duration / 16);
+    const timer = setInterval(() => {
+      start += step;
+      if (start >= target) {
+        el.textContent = target + suffix;
+        clearInterval(timer);
+      } else {
+        el.textContent = Math.floor(start) + suffix;
+      }
+    }, 16);
+  }
+
+  // ===== SMOOTH SCROLL FOR NAV LINKS =====
+  document.querySelectorAll('a[href^="#"]').forEach(a => {
+    a.addEventListener('click', e => {
+      const href = a.getAttribute('href');
+      if (href === '#') return;
+      const target = document.querySelector(href);
+      if (target) {
+        e.preventDefault();
+        const top = target.getBoundingClientRect().top + window.scrollY - 80;
+        window.scrollTo({ top, behavior: 'smooth' });
+      }
+    });
+  });
+
+  // ===== INIT =====
+  setTimeout(() => {
+    document.getElementById('cookieBanner').style.display = 'flex';
+  }, 3000);
+</script>
+</body>
+</html>
